@@ -42,10 +42,10 @@ export function getSwipeSheetClasses(stage: SwipeStage): string {
 
 export function getSwipeHandleClasses(stage: SwipeStage): string {
   if (stage === 'ready' || stage === 'closing') {
-    return 'w-14 h-1.5 rounded-full bg-[#0D9488] transition-all duration-150';
+    return 'w-14 h-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF] transition-all duration-150';
   }
   if (stage === 'pulling') {
-    return 'w-12 h-1.5 rounded-full bg-[#0D9488]/75 transition-all duration-100';
+    return 'w-12 h-1.5 rounded-full bg-[#0D9488]/75 dark:bg-[#2DD4BF]/80 transition-all duration-100';
   }
-  return 'w-10 h-1.5 rounded-full bg-[#10242E]/25 transition-all duration-150';
+  return 'w-10 h-1.5 rounded-full bg-[#10242E]/25 dark:bg-[#ECF4F8]/28 transition-all duration-150';
 }

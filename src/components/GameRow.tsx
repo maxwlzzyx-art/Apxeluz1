@@ -1,5 +1,14 @@
 import React, { useRef } from 'react';
-import { ChevronRight, ChevronLeft, Package, Zap, Trophy, Sparkles, Inbox, Plus } from 'lucide-react';
+import {
+  ChevronRight,
+  ChevronLeft,
+  Package,
+  Zap,
+  Trophy,
+  Sparkles,
+  Inbox,
+  Plus,
+} from 'lucide-react';
 import { Game } from '../types/game';
 import { GameCard } from './GameCard';
 import { GameCardSkeleton } from './GameCardSkeleton';
@@ -7,6 +16,7 @@ import { getSkeletonCountForLayout } from '../utils/loadingState';
 
 interface GameRowProps {
   title: string;
+  subtitle?: string;
   iconType: 'package' | 'lightning' | 'trophy' | 'sparkles';
   games: Game[];
   onSelectGame: (game: Game) => void;
@@ -21,6 +31,7 @@ interface GameRowProps {
 
 export const GameRow: React.FC<GameRowProps> = ({
   title,
+  subtitle,
   iconType,
   games,
   onSelectGame,
@@ -38,27 +49,27 @@ export const GameRow: React.FC<GameRowProps> = ({
     switch (iconType) {
       case 'package':
         return (
-          <div className="w-8 h-8 rounded-xl bg-[#D6F2EE] border border-[#D3DDE3] flex items-center justify-center shadow-[0_3px_8px_-2px_rgba(16,36,46,0.12)]">
-            <Package className="w-4 h-4 text-[#0D9488]" />
+          <div className="w-9 h-9 rounded-xl bg-[#D6F2EE] dark:bg-[#0C3535] border border-[#0D9488]/20 dark:border-[#2DD4BF]/25 flex items-center justify-center shadow-sm shrink-0">
+            <Package className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
           </div>
         );
       case 'lightning':
         return (
-          <div className="w-8 h-8 rounded-xl bg-[#DBEAF6] border border-[#D3DDE3] flex items-center justify-center shadow-[0_3px_8px_-2px_rgba(16,36,46,0.12)]">
-            <Zap className="w-4 h-4 text-[#1D6FA5]" />
+          <div className="w-9 h-9 rounded-xl bg-[#DBEAF6] dark:bg-[#0E2B42] border border-[#1D6FA5]/20 dark:border-[#38BDF8]/25 flex items-center justify-center shadow-sm shrink-0">
+            <Zap className="w-4 h-4 text-[#1D6FA5] dark:text-[#38BDF8]" />
           </div>
         );
       case 'trophy':
         return (
-          <div className="w-8 h-8 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center shadow-[0_3px_8px_-2px_rgba(16,36,46,0.12)]">
-            <Trophy className="w-4 h-4 text-[#7C4A03]" />
+          <div className="w-9 h-9 rounded-xl bg-[#FEF3C7] dark:bg-[#2C210B] border border-[#D97706]/25 dark:border-[#FBBF24]/30 flex items-center justify-center shadow-sm shrink-0">
+            <Trophy className="w-4 h-4 text-[#B45309] dark:text-[#FBBF24]" />
           </div>
         );
       case 'sparkles':
       default:
         return (
-          <div className="w-8 h-8 rounded-xl bg-[#E4EFF8] border border-[#D3DDE3] flex items-center justify-center shadow-[0_3px_8px_-2px_rgba(16,36,46,0.12)]">
-            <Sparkles className="w-4 h-4 text-[#1D6FA5]" />
+          <div className="w-9 h-9 rounded-xl bg-[#E2EEF8] dark:bg-[#0E2B42] border border-[#1D6FA5]/20 dark:border-[#38BDF8]/25 flex items-center justify-center shadow-sm shrink-0">
+            <Sparkles className="w-4 h-4 text-[#1D6FA5] dark:text-[#38BDF8]" />
           </div>
         );
     }
@@ -66,7 +77,7 @@ export const GameRow: React.FC<GameRowProps> = ({
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -380 : 380;
+      const scrollAmount = direction === 'left' ? -420 : 420;
       scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
@@ -74,37 +85,48 @@ export const GameRow: React.FC<GameRowProps> = ({
   return (
     <section className="w-full">
       {/* Section Header */}
-      <div className="flex items-center justify-between mb-3.5">
-        <div className="flex items-center gap-2.5">
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-3 min-w-0">
           {getSectionIcon()}
-          <h2 className="heading-font text-base sm:text-lg font-bold tracking-tight text-[#10242E] text-3d-subtle">
-            {title}
-          </h2>
-          {isLoading && games.length === 0 ? (
-            <span
-              aria-hidden="true"
-              className="inline-block h-4 w-7 rounded-md liquid-glass-skeleton-slot"
-            />
-          ) : (
-            <span className="text-xs text-[#4A6270] font-medium tabular-nums">
-              ({games.length})
-            </span>
-          )}
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-2">
+              <h2 className="heading-font text-lg sm:text-xl font-bold tracking-tight text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle truncate">
+                {title}
+              </h2>
+              {isLoading && games.length === 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-4 w-7 rounded-md liquid-glass-skeleton-slot"
+                />
+              ) : (
+                <span className="text-xs font-mono text-[#526C7B] dark:text-[#7B96A6] font-semibold tabular-nums shrink-0">
+                  {games.length}
+                </span>
+              )}
+            </div>
+            {subtitle && (
+              <p className="text-xs text-[#526C7B] dark:text-[#7B96A6] truncate hidden sm:block">
+                {subtitle}
+              </p>
+            )}
+          </div>
         </div>
 
         {games.length > 0 && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="hidden sm:flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={() => scroll('left')}
-                className="p-2 rounded-xl liquid-glass-button-secondary text-[#4A6270] hover:text-[#10242E] cursor-pointer"
+                className="min-w-[38px] min-h-[38px] p-2 rounded-xl liquid-glass-button-secondary text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] flex items-center justify-center cursor-pointer"
                 aria-label={`Scroll ${title} left`}
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={() => scroll('right')}
-                className="p-2 rounded-xl liquid-glass-button-secondary text-[#4A6270] hover:text-[#10242E] cursor-pointer"
+                className="min-w-[38px] min-h-[38px] p-2 rounded-xl liquid-glass-button-secondary text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] flex items-center justify-center cursor-pointer"
                 aria-label={`Scroll ${title} right`}
               >
                 <ChevronRight className="w-4 h-4" />
@@ -113,8 +135,9 @@ export const GameRow: React.FC<GameRowProps> = ({
 
             {onSeeMore && (
               <button
+                type="button"
                 onClick={onSeeMore}
-                className="min-h-[40px] px-2 flex items-center gap-1 text-xs font-semibold text-[#0D9488] hover:text-[#1D6FA5] transition-colors group cursor-pointer tactile-press"
+                className="min-h-[40px] px-2.5 flex items-center gap-1 text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:text-[#0F766E] dark:hover:text-[#5EEAD4] transition-colors group cursor-pointer tactile-press whitespace-nowrap"
                 aria-label={`See more ${title}`}
               >
                 <span>See all</span>
@@ -142,12 +165,14 @@ export const GameRow: React.FC<GameRowProps> = ({
       ) : games.length === 0 ? (
         <div className="p-5 sm:p-7 rounded-3xl liquid-glass flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#E3F2F0] border border-[#D3DDE3] flex items-center justify-center text-[#0D9488] shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#DFF2EF] dark:bg-[#0C3535] border border-[#CFDCE3] dark:border-[#203445] flex items-center justify-center text-[#0D9488] dark:text-[#2DD4BF] shadow-sm">
               <Inbox className="w-6 h-6 stroke-[1.5]" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#10242E]">No {title.toLowerCase()} currently available</h3>
-              <p className="text-xs text-[#4A6270] mt-0.5 max-w-md">
+              <h3 className="text-sm font-bold text-[#0C212C] dark:text-[#ECF4F8]">
+                No {title.toLowerCase()} currently available
+              </h3>
+              <p className="text-xs text-[#526C7B] dark:text-[#9BB3C1] mt-0.5 max-w-md">
                 {emptyMessage}
               </p>
             </div>
@@ -156,6 +181,7 @@ export const GameRow: React.FC<GameRowProps> = ({
           <div className="flex items-center gap-2">
             {onAddContent ? (
               <button
+                type="button"
                 onClick={onAddContent}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl liquid-glass-button text-xs font-bold text-white cursor-pointer"
               >
@@ -163,7 +189,7 @@ export const GameRow: React.FC<GameRowProps> = ({
                 <span>Submit Item</span>
               </button>
             ) : (
-              <span className="text-xs font-medium text-[#4a6f7d]">
+              <span className="text-xs font-medium text-[#526C7B] dark:text-[#7B96A6]">
                 Awaiting Content
               </span>
             )}

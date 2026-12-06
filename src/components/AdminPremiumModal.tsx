@@ -248,7 +248,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0f2c38]/30 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -260,7 +260,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
       >
         <div
           {...dragHandlers}
-          className="px-5 pt-2 pb-4 sm:px-8 sm:pt-3 sm:pb-4 border-b border-[#10242E]/10 flex-shrink-0 touch-none select-none cursor-grab active:cursor-grabbing"
+          className="px-5 pt-2 pb-4 sm:px-8 sm:pt-3 sm:pb-4 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10 flex-shrink-0 touch-none select-none cursor-grab active:cursor-grabbing"
           title="Geser ke bawah untuk menutup"
         >
           <div className="flex justify-center pt-1 pb-3">
@@ -271,20 +271,20 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Tutup modal game premium"
-            className="absolute top-4 right-4 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-2xl liquid-glass-subtle text-[#4A6270] hover:text-[#10242E] cursor-pointer"
+            className="absolute top-4 right-4 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-2xl liquid-glass-subtle text-[#526C7B] dark:text-[#9BB3C1] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="flex items-center gap-3 pr-10">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100/80 border border-amber-300/70 flex items-center justify-center text-amber-700 flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-amber-100/80 dark:bg-[#2C210B] border border-amber-300/70 dark:border-amber-400/35 flex items-center justify-center text-amber-700 dark:text-amber-300 flex-shrink-0">
               <Crown className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="heading-font text-lg sm:text-xl font-extrabold text-[#0f2c38] text-3d-subtle">
+              <h2 className="heading-font text-lg sm:text-xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle">
                 {initialGame ? 'Edit Game Premium' : 'Tambah Game Premium Baru'}
               </h2>
-              <p className="text-xs text-[#355968]">
+              <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
                 Atur paket durasi (30 Hari / Lifetime), harga Rupiah, serta link pembayaran yang sudah mencakup akses download.
               </p>
             </div>
@@ -296,7 +296,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
           className="flex-1 overflow-y-auto overscroll-y-contain touch-pan-y p-5 sm:p-8 pt-4 space-y-5 custom-scrollbar"
         >
           {error && (
-            <div className="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+            <div className="p-3.5 rounded-2xl bg-rose-50/90 dark:bg-[#3A141D]/90 border border-rose-200 dark:border-rose-500/35 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -304,39 +304,39 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">Judul Game *</label>
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">Judul Game *</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Grand Theft Auto: San Andreas HD"
                 required
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] placeholder-[#648896] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">URL Slug</label>
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">URL Slug</label>
               <input
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="gta-san-andreas-hd"
                 required
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] placeholder-[#648896] text-xs outline-none font-mono shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] text-xs outline-none font-mono shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
           </div>
 
           {/* Paket Durasi & Link Pembayaran Builder */}
-          <div className="p-4 sm:p-5 rounded-3xl bg-white/75 border border-white/90 space-y-4 shadow-sm">
+          <div className="p-4 sm:p-5 rounded-3xl bg-white/75 dark:bg-[#111F2C]/80 border border-white/90 dark:border-[#24394B] space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-xs sm:text-sm font-extrabold text-[#0f2c38] flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#0d9488]" />
+                <h3 className="text-xs sm:text-sm font-extrabold text-[#0C212C] dark:text-[#ECF4F8] flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
                   <span>Paket Durasi &amp; Link Pembayaran *</span>
                 </h3>
-                <p className="text-[11px] text-[#4a6f7d] mt-0.5">
+                <p className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] mt-0.5">
                   Link bayar yang dimasukkan sudah mencakup link download otomatis setelah pembeli menekan Konfirmasi.
                 </p>
               </div>
@@ -356,14 +356,14 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                 return (
                   <div
                     key={plan.id || idx}
-                    className="p-3.5 rounded-2xl bg-[#f4fbf8] border border-[#0d9488]/20 space-y-3"
+                    className="p-3.5 rounded-2xl bg-[#f4fbf8] dark:bg-[#0F1E2A] border border-[#0D9488]/25 dark:border-[#2DD4BF]/30 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-extrabold text-[#0f766e] uppercase tracking-wider">
+                      <span className="text-[11px] font-extrabold text-[#0F766E] dark:text-[#5EEAD4] uppercase tracking-wider">
                         Paket #{idx + 1}
                       </span>
                       <div className="flex items-center gap-2">
-                        <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0f2c38] cursor-pointer">
+                        <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0C212C] dark:text-[#ECF4F8] cursor-pointer">
                           <input
                             type="checkbox"
                             checked={isLifetime}
@@ -377,7 +377,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                             type="button"
                             onClick={() => handleRemovePlan(idx)}
                             aria-label={`Hapus paket ${plan.label}`}
-                            className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 cursor-pointer"
+                            className="p-1.5 rounded-lg bg-rose-50 dark:bg-[#3A141D] hover:bg-rose-100 dark:hover:bg-[#4C1A26] text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/35 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -387,7 +387,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-[#355968]">
+                        <label className="block text-[11px] font-semibold text-[#365261] dark:text-[#A9C0CD]">
                           Label Tombol *
                         </label>
                         <input
@@ -396,16 +396,16 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                           onChange={(e) => handlePlanChange(idx, { label: e.target.value })}
                           placeholder="30 Hari / Lifetime"
                           required
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white border border-white text-[#0f2c38] text-xs outline-none focus:border-[#0d9488]"
+                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white dark:bg-[#111F2C] border border-white dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-[#355968]">
+                        <label className="block text-[11px] font-semibold text-[#365261] dark:text-[#A9C0CD]">
                           {isLifetime ? 'Durasi' : 'Jumlah Hari *'}
                         </label>
                         {isLifetime ? (
-                          <div className="min-h-[40px] px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center">
+                          <div className="min-h-[40px] px-3 py-2 rounded-xl bg-emerald-50 dark:bg-[#0C332B] border border-emerald-200 dark:border-emerald-500/35 text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center">
                             Selamanya (Lifetime)
                           </div>
                         ) : (
@@ -424,13 +424,13 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                               });
                             }}
                             required
-                            className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white border border-white text-[#0f2c38] text-xs font-mono outline-none focus:border-[#0d9488]"
+                            className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white dark:bg-[#111F2C] border border-white dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] text-xs font-mono outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                           />
                         )}
                       </div>
 
                       <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-[#355968]">
+                        <label className="block text-[11px] font-semibold text-[#365261] dark:text-[#A9C0CD]">
                           Harga (IDR) *
                         </label>
                         <input
@@ -442,14 +442,14 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                           }
                           placeholder="20000"
                           required
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white border border-white text-[#0f766e] font-bold font-mono text-xs outline-none focus:border-[#0d9488]"
+                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white dark:bg-[#111F2C] border border-white dark:border-[#24394B] text-[#0F766E] dark:text-[#5EEAD4] font-bold font-mono text-xs outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-semibold text-[#355968] flex items-center gap-1">
-                        <Link2 className="w-3.5 h-3.5 text-[#0284c7]" />
+                      <label className="block text-[11px] font-semibold text-[#365261] dark:text-[#A9C0CD] flex items-center gap-1">
+                        <Link2 className="w-3.5 h-3.5 text-[#1D6FA5] dark:text-[#38BDF8]" />
                         <span>Link Pembayaran Admin (Sudah Include Download) *</span>
                       </label>
                       <input
@@ -458,7 +458,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                         onChange={(e) => handlePlanChange(idx, { paymentUrl: e.target.value })}
                         placeholder="https://saweria.co/... atau https://trakteer.id/... atau link checkout Anda"
                         required
-                        className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white border border-white text-[#0f2c38] font-mono text-xs outline-none focus:border-[#0d9488]"
+                        className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white dark:bg-[#111F2C] border border-white dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] font-mono text-xs outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                       />
                     </div>
                   </div>
@@ -466,20 +466,20 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#0f2c38]/10 text-[11px] text-[#355968]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10 text-[11px] text-[#365261] dark:text-[#A9C0CD]">
               <span>
                 Harga Mulai di Katalog:{' '}
-                <strong className="font-mono text-[#0f766e]">{formatRupiah(startingPricePreview)}</strong>
+                <strong className="font-mono text-[#0F766E] dark:text-[#5EEAD4]">{formatRupiah(startingPricePreview)}</strong>
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-[#4a6f7d]">Harga Coret (Opsional):</span>
+                <span className="text-[#526C7B] dark:text-[#9BB3C1]">Harga Coret (Opsional):</span>
                 <input
                   type="number"
                   value={originalPrice}
                   onChange={(e) => setOriginalPrice(e.target.value)}
                   placeholder="35000"
                   min={0}
-                  className="w-28 min-h-[34px] px-2.5 py-1 rounded-xl bg-white border border-[#0f2c38]/10 text-[#4a6f7d] text-xs font-mono outline-none focus:border-[#0d9488]"
+                  className="w-28 min-h-[34px] px-2.5 py-1 rounded-xl bg-white dark:bg-[#111F2C] border border-[#0C212C]/10 dark:border-[#ECF4F8]/10 text-[#526C7B] dark:text-[#9BB3C1] text-xs font-mono outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
             </div>
@@ -487,53 +487,53 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">Kategori</label>
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">Kategori</label>
               <input
                 type="text"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="Games"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">Versi</label>
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">Versi</label>
               <input
                 type="text"
                 value={version}
                 onChange={(e) => setVersion(e.target.value)}
                 placeholder="v1.0.0"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none font-mono shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none font-mono shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">Ukuran File</label>
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">Ukuran File</label>
               <input
                 type="text"
                 value={fileSize}
                 onChange={(e) => setFileSize(e.target.value)}
                 placeholder="1.5 GB"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">Developer / Modder</label>
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">Developer / Modder</label>
               <input
                 type="text"
                 value={developer}
                 onChange={(e) => setDeveloper(e.target.value)}
                 placeholder="Independent Developer"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#10242E]">
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
                 Deskripsi Singkat (Bisa Enter untuk baris baru)
               </label>
               <textarea
@@ -541,13 +541,13 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                 onChange={(e) => setShortDescription(e.target.value)}
                 rows={2}
                 placeholder="Remaster grafis 60FPS&#10;Support full controller"
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-[#D3DDE3] focus:border-[#0D9488] text-[#10242E] text-xs outline-none shadow-[inset_0_2px_4px_rgba(16,36,46,0.05)]"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-[#132331]/85 border border-[#D3DDE3] dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(16,36,46,0.05)]"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#10242E]">
+            <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
               Deskripsi Lengkap (Tekan Enter untuk spasi ke bawah / paragraf baru)
             </label>
             <textarea
@@ -555,13 +555,13 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
               onChange={(e) => setDescription(e.target.value)}
               rows={5}
               placeholder="Baris 1: Fitur utama game&#10;&#10;Baris 2: Detail tambahan & cara pasang"
-              className="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-[#D3DDE3] focus:border-[#0D9488] text-[#10242E] text-xs leading-relaxed outline-none shadow-[inset_0_2px_4px_rgba(16,36,46,0.05)]"
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-[#132331]/85 border border-[#D3DDE3] dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs leading-relaxed outline-none shadow-[inset_0_2px_4px_rgba(16,36,46,0.05)]"
             />
           </div>
 
           <div className="space-y-4">
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">
+              <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
                 URL Banner Utama (Rasio 16:9 — Tampil di Side Page Detail)
               </label>
               <input
@@ -572,13 +572,13 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                   setBannerPreviewErr(false);
                 }}
                 placeholder="https://ik.imagekit.io/... (kosongkan jika memakai Cover/Screenshot)"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-[#0f2c38]">
+                <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
                   URL Icon Aplikasi (Rasio 1:1)
                 </label>
                 <input
@@ -589,12 +589,12 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                     setIconPreviewErr(false);
                   }}
                   placeholder="https://..."
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-[#0f2c38]">
+                <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
                   URL Cover / Banner Alternatif
                 </label>
                 <input
@@ -606,19 +606,19 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                     setIconPreviewErr(false);
                   }}
                   placeholder="https://..."
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
                 />
               </div>
             </div>
 
             {(sanitizeMediaUrl(bannerUrl) || sanitizeMediaUrl(coverUrl) || sanitizeMediaUrl(iconUrl)) && (
-              <div className="p-3.5 rounded-2xl bg-white/75 border border-[#D3DDE3] space-y-3">
+              <div className="p-3.5 rounded-2xl bg-white/75 dark:bg-[#111F2C]/80 border border-[#D3DDE3] dark:border-[#24394B] space-y-3">
                 {(sanitizeMediaUrl(bannerUrl) || sanitizeMediaUrl(coverUrl)) && !bannerPreviewErr && (
                   <div className="space-y-1">
-                    <span className="text-[11px] font-bold text-[#0f2c38] block">
+                    <span className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] block">
                       Pratinjau Banner (16:9)
                     </span>
-                    <div className="aspect-video w-full rounded-xl overflow-hidden bg-[#E6ECEF] border border-[#D3DDE3]">
+                    <div className="aspect-video w-full rounded-xl overflow-hidden bg-[#E6ECEF] dark:bg-[#132230] border border-[#D3DDE3] dark:border-[#24394B]">
                       <img
                         src={sanitizeMediaUrl(bannerUrl) || sanitizeMediaUrl(coverUrl)}
                         alt="Preview banner 16:9"
@@ -632,7 +632,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
                 {(sanitizeMediaUrl(iconUrl) || sanitizeMediaUrl(coverUrl)) && !iconPreviewErr && (
                   <div className="flex items-center gap-3">
-                    <div className="w-14 h-14 aspect-square rounded-2xl overflow-hidden bg-white border border-[#D3DDE3] shadow-sm flex-shrink-0">
+                    <div className="w-14 h-14 aspect-square rounded-2xl overflow-hidden bg-white dark:bg-[#111F2C] border border-[#D3DDE3] dark:border-[#24394B] shadow-sm flex-shrink-0">
                       <img
                         src={sanitizeMediaUrl(iconUrl) || sanitizeMediaUrl(coverUrl)}
                         alt="Preview icon 1:1"
@@ -641,8 +641,8 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="text-[11px] text-[#355968]">
-                      <strong className="text-[#0f2c38] block">Pratinjau Icon (1:1)</strong>
+                    <div className="text-[11px] text-[#365261] dark:text-[#A9C0CD]">
+                      <strong className="text-[#0C212C] dark:text-[#ECF4F8] block">Pratinjau Icon (1:1)</strong>
                       <span>Tidak ada foto bawaan otomatis — hanya gambar yang Anda masukkan yang akan ditampilkan.</span>
                     </div>
                   </div>
@@ -652,7 +652,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#0f2c38]">
+            <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
               Fitur Unggulan (Satu baris per fitur)
             </label>
             <textarea
@@ -660,12 +660,12 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
               onChange={(e) => setFeaturesText(e.target.value)}
               rows={2}
               placeholder="60FPS Graphics&#10;Full Gamepad Support"
-              className="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+              className="w-full px-3.5 py-2 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#0f2c38]">
+            <label className="block text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
               Tangkapan Layar / Screenshots (Satu URL per baris)
             </label>
             <textarea
@@ -673,16 +673,16 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
               onChange={(e) => setScreenshotsText(e.target.value)}
               rows={2}
               placeholder="https://...&#10;https://..."
-              className="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none font-mono shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+              className="w-full px-3.5 py-2 rounded-2xl bg-white/80 dark:bg-[#111F2C]/85 border border-white/90 dark:border-[#24394B] focus:border-[#0D9488] dark:focus:border-[#2DD4BF] text-[#0C212C] dark:text-[#ECF4F8] text-xs outline-none font-mono shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
             />
           </div>
 
           {/* Status & Publication Toggles */}
-          <div className="p-4 rounded-2xl bg-white/75 border border-white/90 grid grid-cols-1 sm:grid-cols-2 gap-4 shadow-sm">
+          <div className="p-4 rounded-2xl bg-white/75 dark:bg-[#111F2C]/80 border border-white/90 dark:border-[#24394B] grid grid-cols-1 sm:grid-cols-2 gap-4 shadow-sm">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold text-[#0f2c38] block">Status Produk Aktif</span>
-                <span className="text-[11px] text-[#4a6f7d]">Bisa dipilih oleh publik</span>
+                <span className="text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] block">Status Produk Aktif</span>
+                <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1]">Bisa dipilih oleh publik</span>
               </div>
               <input
                 type="checkbox"
@@ -694,30 +694,30 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold text-[#0f2c38] block">Status Publikasi</span>
-                <span className="text-[11px] text-[#4a6f7d]">Tampilkan di katalog</span>
+                <span className="text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] block">Status Publikasi</span>
+                <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1]">Tampilkan di katalog</span>
               </div>
               <select
                 value={visibility}
                 onChange={(e) => setVisibility(e.target.value as 'published' | 'draft')}
-                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/90 border border-white text-[#0f2c38] text-xs font-semibold outline-none"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#132331]/90 border border-white dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] text-xs font-semibold outline-none"
               >
-                <option value="published" className="bg-[#f2faf7] text-[#0f2c38]">
+                <option value="published" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                   Published
                 </option>
-                <option value="draft" className="bg-[#f2faf7] text-[#0f2c38]">
+                <option value="draft" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                   Draft
                 </option>
               </select>
             </div>
           </div>
 
-          <div className="pt-3 flex items-center justify-end gap-3 border-t border-[#0f2c38]/10">
+          <div className="pt-3 flex items-center justify-end gap-3 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
             <button
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="min-h-[44px] px-5 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#355968] hover:text-[#0f2c38] cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer"
             >
               Batal
             </button>

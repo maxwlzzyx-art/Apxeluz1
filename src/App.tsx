@@ -436,7 +436,7 @@ function AppContent() {
   const isAdminAuthenticated = status === 'authenticated';
 
   return (
-    <div className="relative min-h-screen flex flex-col font-sans selection:bg-[#0d9488]/20 selection:text-[#0f2c38] overflow-x-hidden">
+    <div className="relative min-h-screen flex flex-col font-sans text-[#0C212C] dark:text-[#ECF4F8] selection:bg-[#0D9488]/25 dark:selection:bg-[#2DD4BF]/30 selection:text-[#0C212C] dark:selection:text-[#ECF4F8] overflow-x-hidden">
       <LiquidGlassFilterDefs />
       {/* Liquid Glass Header & Mobile Bottom Navigation */}
       <Header
@@ -472,13 +472,13 @@ function AppContent() {
 
       {/* Website Announcement Banner if configured */}
       {websiteSettings?.announcement && (
-        <div className="bg-[#D6F2EE] border-b border-[#D3DDE3] py-2 px-4 text-center text-xs font-semibold text-[#0F766E]">
+        <div className="bg-[#D6F2EE]/90 dark:bg-[#0C3535]/90 border-b border-[#CFDCE3] dark:border-[#203445] py-2 px-4 text-center text-xs font-semibold text-[#0F766E] dark:text-[#5EEAD4]">
           <span>{websiteSettings.announcement}</span>
         </div>
       )}
 
       {/* Main Container */}
-      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-14">
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-10 sm:pb-16">
         {/* VIEW 1: Dedicated Shareable Item Page (/mod/:slug, /game/:slug, /app/:slug) */}
         {currentRoute.view === 'item-detail' ? (
           <ModPage
@@ -499,36 +499,40 @@ function AppContent() {
           /* VIEW 3: Admin CMS Dashboard with Robust Async Auth Guarding */
           status === 'loading' ? (
             <div className="py-24 text-center space-y-4">
-              <div className="w-14 h-14 mx-auto rounded-3xl liquid-glass flex items-center justify-center text-[#0d9488]">
-                <Loader2 className="w-7 h-7 animate-spin text-[#0d9488]" />
+              <div className="w-14 h-14 mx-auto rounded-3xl liquid-glass flex items-center justify-center text-[#0D9488] dark:text-[#2DD4BF]">
+                <Loader2 className="w-7 h-7 animate-spin" />
               </div>
-              <p className="text-sm font-semibold text-[#0f2c38]">
+              <p className="text-sm font-semibold text-[#0C212C] dark:text-[#ECF4F8]">
                 Verifying Administrator Session...
               </p>
-              <p className="text-xs text-[#4a6f7d]">
+              <p className="text-xs text-[#526C7B] dark:text-[#7B96A6]">
                 Synchronizing with Supabase Authentication
               </p>
             </div>
           ) : status === 'unauthorized' ? (
             <div className="max-w-md mx-auto py-16 px-4">
               <div className="p-8 rounded-3xl liquid-glass text-center space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#fee2e2] border border-white flex items-center justify-center text-[#be123c] shadow-sm">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFE4E6] dark:bg-[#3B121B] border border-[#F43F5E]/25 flex items-center justify-center text-[#BE123C] dark:text-[#FDA4AF] shadow-sm">
                   <ShieldAlert className="w-7 h-7" />
                 </div>
-                <h1 className="heading-font text-xl font-bold text-[#0f2c38] text-3d-subtle">Access Denied</h1>
-                <p className="text-xs text-[#355968] leading-relaxed">
+                <h1 className="heading-font text-xl font-bold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle">
+                  Access Denied
+                </h1>
+                <p className="text-xs text-[#365261] dark:text-[#A9C0CD] leading-relaxed">
                   The account {user?.email ? `"${user.email}"` : ''} is not authorized for administrator access. Only authorized administrators are permitted.
                 </p>
                 <div className="pt-2 flex flex-col gap-2">
                   <button
+                    type="button"
                     onClick={() => authSignOut()}
-                    className="w-full min-h-[44px] py-2.5 px-4 rounded-2xl liquid-glass-button-secondary text-[#0f2c38] font-semibold text-xs cursor-pointer"
+                    className="w-full min-h-[44px] py-2.5 px-4 rounded-2xl liquid-glass-button-secondary text-[#0C212C] dark:text-[#ECF4F8] font-semibold text-xs cursor-pointer"
                   >
                     Sign Out &amp; Switch Account
                   </button>
                   <button
+                    type="button"
                     onClick={() => navigateTo('/')}
-                    className="min-h-[40px] text-xs text-[#4a6f7d] hover:text-[#0f2c38] py-1 transition-colors cursor-pointer"
+                    className="min-h-[40px] text-xs text-[#526C7B] dark:text-[#7B96A6] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] py-1 transition-colors cursor-pointer"
                   >
                     Return to Public Repository
                   </button>
@@ -564,40 +568,54 @@ function AppContent() {
           />
         ) : currentRoute.view === 'saved' ? (
           /* VIEW 4: Saved Items Collection */
-          <section className="py-2 sm:py-4 space-y-6">
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#0f2c38]/10">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-[#DBEAF6] border border-[#D3DDE3] flex items-center justify-center text-[#1D6FA5] shadow-sm">
+          <section className="py-2 sm:py-4 space-y-6 animate-fadeIn">
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-2xl bg-[#DBEAF6] dark:bg-[#0E2B42] border border-[#1D6FA5]/20 dark:border-[#38BDF8]/25 flex items-center justify-center text-[#1D6FA5] dark:text-[#38BDF8] shadow-sm">
                   <Bookmark className="w-4 h-4" />
                 </div>
-                <h1 className="heading-font text-xl sm:text-2xl font-extrabold text-[#10242E] text-3d tracking-tight">
-                  Saved Items ({savedGames.length})
-                </h1>
+                <div>
+                  <h1 className="heading-font text-2xl sm:text-3xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d tracking-tight leading-tight">
+                    Saved Items{' '}
+                    <span className="font-mono text-base sm:text-lg font-bold text-[#1D6FA5] dark:text-[#38BDF8] tabular-nums">
+                      ({savedGames.length})
+                    </span>
+                  </h1>
+                  <p className="text-xs text-[#526C7B] dark:text-[#7B96A6]">
+                    Stored locally on your device for quick access
+                  </p>
+                </div>
               </div>
               <button
+                type="button"
                 onClick={() => navigateTo('/')}
-                className="min-h-[40px] px-3 text-xs font-semibold text-[#0D9488] hover:text-[#1D6FA5] flex items-center gap-1 cursor-pointer tactile-press"
+                className="min-h-[40px] px-3.5 rounded-2xl liquid-glass-button-secondary text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] flex items-center gap-1.5 cursor-pointer tactile-press whitespace-nowrap"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
                 <span>Discover</span>
               </button>
             </div>
 
             {savedGames.length === 0 ? (
-              <div className="text-center py-14 px-6 liquid-glass rounded-3xl space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#DBEAF6] border border-[#D3DDE3] flex items-center justify-center text-[#1D6FA5] shadow-sm">
+              <div className="text-center py-16 px-6 liquid-glass rounded-3xl space-y-4">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#DBEAF6] dark:bg-[#0E2B42] border border-[#1D6FA5]/20 dark:border-[#38BDF8]/25 flex items-center justify-center text-[#1D6FA5] dark:text-[#38BDF8] shadow-sm">
                   <Bookmark className="w-6 h-6" />
                 </div>
-                <h2 className="heading-font text-lg font-bold text-[#0f2c38] text-3d-subtle">No Saved Items</h2>
-                <p className="text-xs sm:text-sm text-[#4a6f7d] max-w-sm mx-auto">
+                <h2 className="heading-font text-lg sm:text-xl font-bold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle">
+                  No Saved Items Yet
+                </h2>
+                <p className="text-xs sm:text-sm text-[#526C7B] dark:text-[#9BB3C1] max-w-sm mx-auto leading-relaxed">
                   Bookmark any mod, game, or application card to store it in your personal collection.
                 </p>
-                <button
-                  onClick={() => navigateTo('/')}
-                  className="min-h-[44px] px-6 py-2.5 rounded-2xl liquid-glass-button text-white font-bold text-xs cursor-pointer"
-                >
-                  Explore Repository
-                </button>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('/')}
+                    className="min-h-[44px] px-6 py-2.5 rounded-2xl liquid-glass-button text-white font-bold text-xs cursor-pointer"
+                  >
+                    Explore Repository
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -617,21 +635,29 @@ function AppContent() {
           </section>
         ) : isBrowsingOrSearching ? (
           /* VIEW 5: Search & Active Filter Results */
-          <section className="py-2 sm:py-4 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#0f2c38]/10">
+          <section className="py-2 sm:py-4 space-y-6 animate-fadeIn">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
               <div>
-                <div className="flex items-center gap-2 text-xs text-[#4a6f7d] mb-1">
-                  <button onClick={handleResetFilters} className="hover:text-[#0f2c38] cursor-pointer font-medium">
+                <div className="flex items-center gap-2 text-xs text-[#526C7B] dark:text-[#7B96A6] mb-1">
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer font-medium transition-colors"
+                  >
                     Discover
                   </button>
-                  <span>/</span>
-                  <span className="text-[#0d9488] font-semibold">
-                    {searchQuery ? `Search: "${searchQuery}"` : 'Browse All'}
+                  <span aria-hidden="true">/</span>
+                  <span className="text-[#0D9488] dark:text-[#2DD4BF] font-semibold">
+                    {searchQuery
+                      ? `Search: "${searchQuery}"`
+                      : filters.category !== 'All'
+                      ? filters.category
+                      : 'Browse All'}
                   </span>
                 </div>
-                <h1 className="heading-font text-xl sm:text-2xl font-extrabold text-[#0f2c38] text-3d tracking-tight flex items-center gap-2">
+                <h1 className="heading-font text-2xl sm:text-3xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d tracking-tight flex items-baseline gap-2.5 flex-wrap">
                   <span>Search &amp; Filter Results</span>
-                  <span className="text-sm font-semibold text-[#0d9488] tabular-nums">
+                  <span className="font-mono text-base font-bold text-[#0D9488] dark:text-[#2DD4BF] tabular-nums">
                     ({filteredAndSortedGames.length})
                   </span>
                 </h1>
@@ -639,26 +665,26 @@ function AppContent() {
 
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
                   className={`min-h-[40px] flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold cursor-pointer ${
                     isFiltersOpen
                       ? 'liquid-glass-button text-white'
-                      : 'liquid-glass-button-secondary text-[#0f2c38]'
+                      : 'liquid-glass-button-secondary text-[#0C212C] dark:text-[#ECF4F8]'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   <span>Filters</span>
                 </button>
 
-                {searchQuery && (
-                  <button
-                    onClick={handleResetFilters}
-                    className="min-h-[40px] text-xs font-semibold text-[#355968] hover:text-[#0f2c38] flex items-center gap-1 px-3.5 py-2 rounded-2xl liquid-glass-button-secondary cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                    <span>Clear</span>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="min-h-[40px] text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] flex items-center gap-1 px-3.5 py-2 rounded-2xl liquid-glass-button-secondary cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Clear</span>
+                </button>
               </div>
             </div>
 
@@ -675,17 +701,18 @@ function AppContent() {
               <GameSkeletonGrid count={5} variant="free" label="Loading search results" />
             ) : filteredAndSortedGames.length === 0 ? (
               <div className="text-center py-16 px-6 liquid-glass rounded-3xl space-y-3.5">
-                <Search className="w-11 h-11 mx-auto text-[#4a6f7d]" />
-                <h2 className="heading-font text-lg font-bold text-[#0f2c38] text-3d-subtle">
+                <Search className="w-11 h-11 mx-auto text-[#526C7B] dark:text-[#7B96A6]" />
+                <h2 className="heading-font text-lg font-bold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle">
                   No Matching Items Found
                 </h2>
-                <p className="text-xs sm:text-sm text-[#4a6f7d] max-w-sm mx-auto">
+                <p className="text-xs sm:text-sm text-[#526C7B] dark:text-[#9BB3C1] max-w-sm mx-auto">
                   {searchQuery
                     ? `No releases matched query "${searchQuery}".`
                     : 'The repository is currently waiting for new uploads.'}
                 </p>
                 <div className="pt-2 flex justify-center">
                   <button
+                    type="button"
                     onClick={handleResetFilters}
                     className="min-h-[44px] px-6 py-2.5 rounded-2xl liquid-glass-button text-white font-bold text-xs cursor-pointer"
                   >
@@ -710,36 +737,84 @@ function AppContent() {
             )}
           </section>
         ) : (
-          /* VIEW 6: Main Homepage in Tactile 3D Porcelain Glass */
-          <div className="space-y-5 sm:space-y-8">
-            {/* Primary Unique Homepage H1 inside Frosted Solid Panel */}
-            <section className="relative overflow-hidden rounded-3xl liquid-glass p-4 sm:p-7">
-              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
-                <div className="space-y-1 max-w-2xl">
-                  <h1 className="heading-font text-xl sm:text-3xl font-extrabold tracking-tight text-[#10242E] text-3d text-balance leading-tight">
+          /* VIEW 6: Main Homepage — Dual-Theme Liquid Glass */
+          <div className="space-y-6 sm:space-y-9 animate-fadeIn">
+            {/* Editorial Focal Hero Panel */}
+            <section className="relative overflow-hidden rounded-3xl liquid-glass p-5 sm:p-8 lg:p-9">
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-2.5 max-w-2xl">
+                  <p className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] flex items-center gap-2 flex-wrap">
+                    <span>Curated by Axeluf</span>
+                    <span aria-hidden="true" className="text-[#526C7B]/40 dark:text-[#7B96A6]/40">
+                      ·
+                    </span>
+                    <span className="text-[#526C7B] dark:text-[#9BB3C1]">
+                      SHA-256 Verified &amp; Direct Links
+                    </span>
+                  </p>
+
+                  <h1 className="heading-font text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0C212C] dark:text-[#ECF4F8] text-3d text-balance leading-[1.12]">
                     {websiteSettings?.siteName || 'APXELUZ'}{' '}
-                    <span className="text-[#0D9488]">
+                    <span className="text-[#0D9488] dark:text-[#2DD4BF]">
                       App &amp; Mod Repository
                     </span>
                   </h1>
-                  <p className="text-xs sm:text-sm text-[#4A6270] leading-relaxed line-clamp-2 sm:line-clamp-none">
+
+                  <p className="text-xs sm:text-[15px] text-[#365261] dark:text-[#A9C0CD] leading-relaxed max-w-xl">
                     {websiteSettings?.siteDescription &&
                     websiteSettings.siteDescription.length > 40
                       ? websiteSettings.siteDescription
-                      : 'Curated by Axeluf: verified Android games, community mod menus, and power-user APK utilities with SHA-256 checksums, ABI tags, and direct downloads.'}
+                      : 'Verified Android games, community mod menus, and power-user APK utilities with clear ABI compatibility tags and direct downloads.'}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-0.5 sm:pt-0">
-                  <span className="text-[11px] font-bold text-[#4A6270] tabular-nums sm:hidden">
-                    {isLoadingItems ? 'Loading...' : `${repositoryGames.length} Releases`}
-                  </span>
-                  <button
-                    onClick={() => navigateTo('/premium')}
-                    className="min-h-[42px] sm:min-h-[44px] px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl liquid-glass-button text-white text-xs font-bold whitespace-nowrap cursor-pointer"
-                  >
-                    Explore Premium
-                  </button>
+                {/* Right Action + Compact Live Tabular Metrics */}
+                <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-4 shrink-0">
+                  <div className="flex items-center gap-5 sm:gap-6 px-4 py-2.5 rounded-2xl recessed-well tabular-nums">
+                    <div>
+                      <div className="text-[11px] font-medium text-[#526C7B] dark:text-[#7B96A6]">
+                        Releases
+                      </div>
+                      <div className="font-mono text-base sm:text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8]">
+                        {isLoadingItems ? '—' : repositoryGames.length}
+                      </div>
+                    </div>
+                    <div className="h-7 w-px bg-[#0C212C]/10 dark:bg-[#ECF4F8]/12" aria-hidden="true" />
+                    <div>
+                      <div className="text-[11px] font-medium text-[#526C7B] dark:text-[#7B96A6]">
+                        Categories
+                      </div>
+                      <div className="font-mono text-base sm:text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8]">
+                        {isLoadingCategories ? '—' : categories.length}
+                      </div>
+                    </div>
+                    <div className="h-7 w-px bg-[#0C212C]/10 dark:bg-[#ECF4F8]/12" aria-hidden="true" />
+                    <div>
+                      <div className="text-[11px] font-medium text-[#526C7B] dark:text-[#7B96A6]">
+                        Saved
+                      </div>
+                      <div className="font-mono text-base sm:text-lg font-extrabold text-[#1D6FA5] dark:text-[#38BDF8]">
+                        {savedGameIds.size}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setIsFiltersOpen((prev) => !prev)}
+                      className="min-h-[44px] px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-[#0C212C] dark:text-[#ECF4F8] text-xs font-bold whitespace-nowrap cursor-pointer"
+                    >
+                      Browse Filters
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('/premium')}
+                      className="flex-1 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-2xl liquid-glass-button text-white text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
+                    >
+                      Explore Premium
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -766,6 +841,7 @@ function AppContent() {
             {/* 3. Newly Added Section */}
             <GameRow
               title="Newly Added"
+              subtitle="Freshly verified uploads and latest release versions"
               iconType="package"
               games={newlyAddedGames}
               onSelectGame={setSelectedGame}
@@ -778,6 +854,7 @@ function AppContent() {
             {/* 4. Popular Games Section */}
             <GameRow
               title="Popular Games"
+              subtitle="Most downloaded packages across the repository"
               iconType="trophy"
               games={popularGames}
               onSelectGame={setSelectedGame}
@@ -791,6 +868,7 @@ function AppContent() {
             {/* 5. Latest Mods Section */}
             <GameRow
               title="Latest Mods"
+              subtitle="Community mod builds checked for clean installation"
               iconType="sparkles"
               games={latestMods}
               onSelectGame={setSelectedGame}
@@ -804,7 +882,13 @@ function AppContent() {
       </main>
 
       {/* Footer in Frosted Glass */}
-      <Footer onNavigatePremium={() => navigateTo('/premium')} />
+      <Footer
+        onNavigateHome={() => {
+          handleResetFilters();
+          navigateTo('/');
+        }}
+        onNavigatePremium={() => navigateTo('/premium')}
+      />
 
       {/* Game Detail Modal */}
       {selectedGame && (

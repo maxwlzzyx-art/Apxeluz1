@@ -617,20 +617,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Top Header Bar */}
       <div className="p-5 sm:p-6 rounded-[28px] liquid-glass flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#0d9488] flex-shrink-0">
+          <div className="w-11 h-11 rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#0D9488] dark:text-[#2DD4BF] flex-shrink-0">
             <Shield className="w-6 h-6" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-base sm:text-lg font-extrabold text-[#0f2c38] text-3d-subtle tracking-tight">
+              <h1 className="text-base sm:text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle tracking-tight">
                 APXELUZ Control Center
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#d7f5eb] text-[#0f766e] border border-[#99e8cc]">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#d7f5eb] dark:bg-[#0C3535] text-[#0F766E] dark:text-[#5EEAD4] border border-[#99e8cc] dark:border-[#2DD4BF]/30">
                 Administrator
               </span>
             </div>
-            <p className="text-xs text-[#355968]">
-              Logged in as <strong className="text-[#0f2c38]">{adminUsername}</strong> • Full CMS Write Access
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
+              Logged in as <strong className="text-[#0C212C] dark:text-[#ECF4F8]">{adminUsername}</strong> • Full CMS Write Access
             </p>
           </div>
         </div>
@@ -638,15 +638,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="flex items-center gap-2.5 w-full md:w-auto">
           <button
             onClick={onNavigateHome}
-            className="flex-1 md:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#0f2c38] cursor-pointer"
+            className="flex-1 md:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8] cursor-pointer"
           >
-            <Eye className="w-4 h-4 text-[#0284c7]" />
+            <Eye className="w-4 h-4 text-[#1D6FA5] dark:text-[#38BDF8]" />
             <span>View Public Site</span>
           </button>
 
           <button
             onClick={onLogout}
-            className="flex-1 md:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors tactile-press cursor-pointer"
+            className="flex-1 md:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 dark:bg-[#3A141D] hover:bg-rose-100 dark:hover:bg-[#4C1A26] text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/35 text-xs font-bold transition-colors tactile-press cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Log Out</span>
@@ -675,15 +675,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               className={`snap-start flex-shrink-0 min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold cursor-pointer ${
                 isActive
                   ? 'liquid-glass-button text-white'
-                  : 'liquid-glass-subtle text-[#355968] hover:text-[#0f2c38]'
+                  : 'liquid-glass-subtle text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#0284c7]'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#1D6FA5] dark:text-[#38BDF8]'}`} />
               <span>{tab.label}</span>
               {tab.count !== undefined && (
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
-                    isActive ? 'bg-white/25 text-white' : 'bg-white/80 text-[#0f2c38]'
+                    isActive ? 'bg-white/25 text-white' : 'bg-white/80 dark:bg-[#111F2C]/85 text-[#0C212C] dark:text-[#ECF4F8]'
                   }`}
                 >
                   {tab.count}
@@ -700,41 +700,41 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Real Database Statistics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             <div className="p-4 sm:p-5 rounded-3xl liquid-glass-card space-y-1">
-              <div className="flex items-center justify-between text-[#4a6f7d] text-xs font-semibold">
+              <div className="flex items-center justify-between text-[#526C7B] dark:text-[#9BB3C1] text-xs font-semibold">
                 <span>Total Games</span>
-                <Gamepad2 className="w-4 h-4 text-[#0284c7]" />
+                <Gamepad2 className="w-4 h-4 text-[#1D6FA5] dark:text-[#38BDF8]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0f2c38] text-3d-subtle font-mono">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle font-mono">
                 {stats?.totalGames || 0}
               </div>
             </div>
 
             <div className="p-4 sm:p-5 rounded-3xl liquid-glass-card space-y-1">
-              <div className="flex items-center justify-between text-[#4a6f7d] text-xs font-semibold">
+              <div className="flex items-center justify-between text-[#526C7B] dark:text-[#9BB3C1] text-xs font-semibold">
                 <span>Total Mods</span>
-                <Sparkles className="w-4 h-4 text-[#0d9488]" />
+                <Sparkles className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0f2c38] text-3d-subtle font-mono">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle font-mono">
                 {stats?.totalMods || 0}
               </div>
             </div>
 
             <div className="p-4 sm:p-5 rounded-3xl liquid-glass-card space-y-1">
-              <div className="flex items-center justify-between text-[#4a6f7d] text-xs font-semibold">
+              <div className="flex items-center justify-between text-[#526C7B] dark:text-[#9BB3C1] text-xs font-semibold">
                 <span>Total Apps</span>
-                <Smartphone className="w-4 h-4 text-[#0284c7]" />
+                <Smartphone className="w-4 h-4 text-[#1D6FA5] dark:text-[#38BDF8]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0f2c38] text-3d-subtle font-mono">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle font-mono">
                 {stats?.totalApps || 0}
               </div>
             </div>
 
             <div className="p-4 sm:p-5 rounded-3xl liquid-glass-card space-y-1">
-              <div className="flex items-center justify-between text-[#4a6f7d] text-xs font-semibold">
+              <div className="flex items-center justify-between text-[#526C7B] dark:text-[#9BB3C1] text-xs font-semibold">
                 <span>Categories</span>
-                <FolderTree className="w-4 h-4 text-[#0d9488]" />
+                <FolderTree className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0f2c38] text-3d-subtle font-mono">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle font-mono">
                 {stats?.totalCategories || 0}
               </div>
             </div>
@@ -742,7 +742,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* Quick Actions Bar */}
           <div className="p-5 rounded-3xl liquid-glass space-y-3">
-            <h2 className="heading-font text-xs font-extrabold text-[#0f2c38] uppercase tracking-wider">
+            <h2 className="heading-font text-xs font-extrabold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
               Quick Administration Actions
             </h2>
             <div className="flex flex-wrap gap-2.5">
@@ -784,9 +784,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               <button
                 onClick={() => setActiveSection('categories')}
-                className="min-h-[44px] flex items-center gap-1.5 px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-bold text-[#0f2c38] cursor-pointer"
+                className="min-h-[44px] flex items-center gap-1.5 px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] cursor-pointer"
               >
-                <FolderTree className="w-4 h-4 text-[#0d9488]" />
+                <FolderTree className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
                 <span>Manage Categories</span>
               </button>
             </div>
@@ -794,29 +794,29 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* Recently Added Content */}
           <div className="p-5 sm:p-6 rounded-3xl liquid-glass space-y-4">
-            <h2 className="heading-font text-sm font-extrabold text-[#0f2c38] uppercase tracking-wider">
+            <h2 className="heading-font text-sm font-extrabold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
               Recently Managed Content
             </h2>
             {items.length === 0 ? (
-              <p className="text-xs text-[#4a6f7d]">
+              <p className="text-xs text-[#526C7B] dark:text-[#9BB3C1]">
                 Database currently empty. Use the quick actions above to add games, mods, or apps.
               </p>
             ) : (
-              <div className="divide-y divide-[#0f2c38]/10">
+              <div className="divide-y divide-[#0C212C]/10 dark:divide-[#ECF4F8]/10">
                 {items.slice(0, 5).map((item) => (
                   <div key={item.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-white/80 border border-white flex-shrink-0">
+                      <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-white/80 dark:bg-[#111F2C]/85 border border-white dark:border-[#24394B] flex-shrink-0">
                         <img src={item.coverUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-bold text-[#0f2c38] truncate">{item.title}</span>
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#dff1ff] text-[#0369a1]">
+                          <span className="text-sm font-bold text-[#0C212C] dark:text-[#ECF4F8] truncate">{item.title}</span>
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#dff1ff] dark:bg-[#0E2B42] text-[#0369A1] dark:text-[#38BDF8]">
                             /{item.type}/{item.slug}
                           </span>
                         </div>
-                        <div className="text-xs text-[#4a6f7d]">
+                        <div className="text-xs text-[#526C7B] dark:text-[#9BB3C1]">
                           {item.formattedFileSize} • {item.category} • {item.visibility}
                         </div>
                       </div>
@@ -824,17 +824,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="flex items-center gap-1.5 flex-shrink-0">
                       <button
                         onClick={() => handleCopyPublicUrl(item)}
-                        className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl liquid-glass-subtle text-[#355968] hover:text-[#0f2c38] cursor-pointer"
+                        className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl liquid-glass-subtle text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer"
                         title="Copy Public URL"
                       >
-                        {copiedSlug === item.slug ? <Check className="w-4 h-4 text-[#0d9488]" /> : <Copy className="w-4 h-4" />}
+                        {copiedSlug === item.slug ? <Check className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" /> : <Copy className="w-4 h-4" />}
                       </button>
                       <button
                         onClick={() => {
                           setEditingItem(item);
                           setIsItemModalOpen(true);
                         }}
-                        className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl liquid-glass-subtle text-[#0284c7] cursor-pointer"
+                        className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl liquid-glass-subtle text-[#1D6FA5] dark:text-[#38BDF8] cursor-pointer"
                         title="Edit Item"
                       >
                         <Edit className="w-4 h-4" />
@@ -853,10 +853,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="heading-font text-lg font-extrabold text-[#0f2c38] text-3d-subtle uppercase tracking-wider">
+              <h2 className="heading-font text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle uppercase tracking-wider">
                 Manage {activeSection === 'games' ? 'Games & Mods' : 'Apps'}
               </h2>
-              <p className="text-xs text-[#355968]">
+              <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
                 Create, edit, toggle visibility, and delete {activeSection === 'games' ? 'games and mods' : 'apps'}. All changes reflect instantly on the public website.
               </p>
             </div>
@@ -877,18 +877,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <div className="p-4 sm:p-6 rounded-3xl liquid-glass overflow-x-auto">
             {(activeSection === 'games' ? gamesList : appsList).length === 0 ? (
               <div className="text-center py-14 space-y-3">
-                <div className="w-12 h-12 mx-auto rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#4a6f7d]">
+                <div className="w-12 h-12 mx-auto rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#526C7B] dark:text-[#9BB3C1]">
                   <Plus className="w-6 h-6" />
                 </div>
-                <h3 className="text-sm font-bold text-[#0f2c38]">No {activeSection} found in database</h3>
-                <p className="text-xs text-[#4a6f7d] max-w-sm mx-auto">
+                <h3 className="text-sm font-bold text-[#0C212C] dark:text-[#ECF4F8]">No {activeSection} found in database</h3>
+                <p className="text-xs text-[#526C7B] dark:text-[#9BB3C1] max-w-sm mx-auto">
                   Click the "Add New" button above to publish your first {activeSection === 'games' ? 'game' : 'app'}.
                 </p>
               </div>
             ) : (
-              <table className="w-full text-left text-xs text-[#355968]">
+              <table className="w-full text-left text-xs text-[#365261] dark:text-[#A9C0CD]">
                 <thead>
-                  <tr className="border-b border-[#0f2c38]/10 text-[#4a6f7d] uppercase text-[10px] tracking-wider">
+                  <tr className="border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10 text-[#526C7B] dark:text-[#9BB3C1] uppercase text-[10px] tracking-wider">
                     <th className="pb-3 pl-2">Item</th>
                     <th className="pb-3">URL Slug</th>
                     <th className="pb-3">Category</th>
@@ -897,23 +897,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <th className="pb-3 pr-2 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f2c38]/10">
+                <tbody className="divide-y divide-[#0C212C]/10 dark:divide-[#ECF4F8]/10">
                   {(activeSection === 'games' ? gamesList : appsList).map((item) => (
-                    <tr key={item.id} className="hover:bg-white/40 transition-colors">
+                    <tr key={item.id} className="hover:bg-white/40 dark:hover:bg-[#162837]/60 transition-colors">
                       <td className="py-3 pl-2">
                         <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-white/80 border border-white flex-shrink-0">
+                          <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-white/80 dark:bg-[#111F2C]/85 border border-white dark:border-[#24394B] flex-shrink-0">
                             <img src={item.coverUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                           </div>
                           <div>
-                            <div className="font-bold text-[#0f2c38]">{item.title}</div>
-                            <div className="text-[10px] text-[#4a6f7d]">
+                            <div className="font-bold text-[#0C212C] dark:text-[#ECF4F8]">{item.title}</div>
+                            <div className="text-[10px] text-[#526C7B] dark:text-[#9BB3C1]">
                               {item.version} • {item.developer}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 font-mono text-[#0284c7]">
+                      <td className="py-3 font-mono text-[#1D6FA5] dark:text-[#38BDF8]">
                         /{item.type}/{item.slug}
                       </td>
                       <td className="py-3">{item.category}</td>
@@ -923,8 +923,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => handleToggleVisibility(item)}
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold border flex items-center gap-1 cursor-pointer ${
                             item.visibility === 'published'
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-white/80 text-[#4a6f7d] border-[#0f2c38]/15'
+                              ? 'bg-emerald-50 dark:bg-[#0C332B] text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/35'
+                              : 'bg-white/80 dark:bg-[#111F2C]/85 text-[#526C7B] dark:text-[#9BB3C1] border-[#0C212C]/15 dark:border-[#ECF4F8]/15'
                           }`}
                         >
                           {item.visibility === 'published' ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -935,16 +935,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => handleCopyPublicUrl(item)}
-                            className="p-2 rounded-xl liquid-glass-subtle text-[#355968] hover:text-[#0f2c38] cursor-pointer"
+                            className="p-2 rounded-xl liquid-glass-subtle text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer"
                             title="Copy URL"
                           >
-                            {copiedSlug === item.slug ? <Check className="w-3.5 h-3.5 text-[#0d9488]" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copiedSlug === item.slug ? <Check className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#2DD4BF]" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
                           <a
                             href={`/${item.type}/${item.slug}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-2 rounded-xl liquid-glass-subtle text-[#355968] hover:text-[#0f2c38]"
+                            className="p-2 rounded-xl liquid-glass-subtle text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8]"
                             title="Open Public Preview"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -954,14 +954,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               setEditingItem(item);
                               setIsItemModalOpen(true);
                             }}
-                            className="p-2 rounded-xl liquid-glass-subtle text-[#0284c7] cursor-pointer"
+                            className="p-2 rounded-xl liquid-glass-subtle text-[#1D6FA5] dark:text-[#38BDF8] cursor-pointer"
                             title="Edit"
                           >
                             <Edit className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => setDeletingItem(item)}
-                            className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
+                            className="p-2 rounded-xl bg-rose-50 dark:bg-[#3A141D] hover:bg-rose-100 dark:hover:bg-[#4C1A26] border border-rose-200 dark:border-rose-500/35 text-rose-600 dark:text-rose-400 cursor-pointer"
                             title="Delete"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -981,10 +981,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {activeSection === 'categories' && (
         <div className="space-y-6">
           <div>
-            <h2 className="heading-font text-lg font-extrabold text-[#0f2c38] text-3d-subtle uppercase tracking-wider">
+            <h2 className="heading-font text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle uppercase tracking-wider">
               Category Management
             </h2>
-            <p className="text-xs text-[#355968]">
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
               Create, rename, reorder, and remove categories. Visitors only view categories and browse their assigned items.
             </p>
           </div>
@@ -992,7 +992,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Create Category Form */}
           <form onSubmit={handleSaveCategory} className="p-5 rounded-3xl liquid-glass flex flex-col sm:flex-row gap-3 items-end">
             <div className="flex-grow w-full">
-              <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+              <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                 Category Name
               </label>
               <input
@@ -1001,27 +1001,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 placeholder="e.g. Action, RPG, Simulation, Tools"
                 value={newCatName}
                 onChange={(e) => setNewCatName(e.target.value)}
-                className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488] shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF] shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
             <div className="w-full sm:w-48">
-              <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+              <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                 Icon
               </label>
               <select
                 value={newCatIcon}
                 onChange={(e) => setNewCatIcon(e.target.value)}
-                className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
               >
-                <option value="Sparkles" className="bg-[#f2faf7] text-[#0f2c38]">Sparkles</option>
-                <option value="Sword" className="bg-[#f2faf7] text-[#0f2c38]">Sword</option>
-                <option value="Compass" className="bg-[#f2faf7] text-[#0f2c38]">Compass</option>
-                <option value="Layers" className="bg-[#f2faf7] text-[#0f2c38]">Layers</option>
-                <option value="Shield" className="bg-[#f2faf7] text-[#0f2c38]">Shield</option>
-                <option value="Cpu" className="bg-[#f2faf7] text-[#0f2c38]">Cpu</option>
-                <option value="Gauge" className="bg-[#f2faf7] text-[#0f2c38]">Gauge</option>
-                <option value="Trophy" className="bg-[#f2faf7] text-[#0f2c38]">Trophy</option>
+                <option value="Sparkles" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Sparkles</option>
+                <option value="Sword" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Sword</option>
+                <option value="Compass" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Compass</option>
+                <option value="Layers" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Layers</option>
+                <option value="Shield" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Shield</option>
+                <option value="Cpu" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Cpu</option>
+                <option value="Gauge" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Gauge</option>
+                <option value="Trophy" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">Trophy</option>
               </select>
             </div>
 
@@ -1038,7 +1038,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   setEditingCategory(null);
                   setNewCatName('');
                 }}
-                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#355968] hover:text-[#0f2c38] cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1048,7 +1048,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Categories List */}
           <div className="p-4 sm:p-6 rounded-3xl liquid-glass space-y-3">
             {categories.length === 0 ? (
-              <p className="text-xs text-[#4a6f7d] py-6 text-center">
+              <p className="text-xs text-[#526C7B] dark:text-[#9BB3C1] py-6 text-center">
                 No categories created yet. Use the form above to add your first category.
               </p>
             ) : (
@@ -1059,15 +1059,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     className="p-3.5 rounded-2xl liquid-glass-subtle flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-6 text-center font-mono text-xs text-[#4a6f7d] font-bold">
+                      <span className="w-6 text-center font-mono text-xs text-[#526C7B] dark:text-[#9BB3C1] font-bold">
                         #{idx + 1}
                       </span>
-                      <div className="w-9 h-9 rounded-xl bg-white/80 border border-white flex items-center justify-center text-[#0d9488]">
+                      <div className="w-9 h-9 rounded-xl bg-white/80 dark:bg-[#111F2C]/85 border border-white dark:border-[#24394B] flex items-center justify-center text-[#0D9488] dark:text-[#2DD4BF]">
                         <FolderTree className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="font-bold text-[#0f2c38]">{cat.name}</div>
-                        <div className="text-[11px] text-[#4a6f7d]">
+                        <div className="font-bold text-[#0C212C] dark:text-[#ECF4F8]">{cat.name}</div>
+                        <div className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1]">
                           /{cat.slug} • {cat.itemCount || 0} items assigned
                         </div>
                       </div>
@@ -1077,7 +1077,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <button
                         onClick={() => handleMoveCategory(idx, 'up')}
                         disabled={idx === 0}
-                        className="p-2 rounded-xl liquid-glass-subtle text-[#355968] disabled:opacity-30 cursor-pointer"
+                        className="p-2 rounded-xl liquid-glass-subtle text-[#365261] dark:text-[#A9C0CD] disabled:opacity-30 cursor-pointer"
                         title="Move Up"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
@@ -1085,7 +1085,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <button
                         onClick={() => handleMoveCategory(idx, 'down')}
                         disabled={idx === categories.length - 1}
-                        className="p-2 rounded-xl liquid-glass-subtle text-[#355968] disabled:opacity-30 cursor-pointer"
+                        className="p-2 rounded-xl liquid-glass-subtle text-[#365261] dark:text-[#A9C0CD] disabled:opacity-30 cursor-pointer"
                         title="Move Down"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
@@ -1096,14 +1096,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           setNewCatName(cat.name);
                           setNewCatIcon(cat.icon);
                         }}
-                        className="p-2 rounded-xl liquid-glass-subtle text-[#0284c7] cursor-pointer"
+                        className="p-2 rounded-xl liquid-glass-subtle text-[#1D6FA5] dark:text-[#38BDF8] cursor-pointer"
                         title="Edit"
                       >
                         <Edit className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => setDeletingCategory(cat)}
-                        className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
+                        className="p-2 rounded-xl bg-rose-50 dark:bg-[#3A141D] hover:bg-rose-100 dark:hover:bg-[#4C1A26] border border-rose-200 dark:border-rose-500/35 text-rose-600 dark:text-rose-400 cursor-pointer"
                         title="Delete"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1121,29 +1121,29 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {activeSection === 'images' && (
         <div className="space-y-6">
           <div>
-            <h2 className="heading-font text-lg font-extrabold text-[#0f2c38] text-3d-subtle uppercase tracking-wider">
+            <h2 className="heading-font text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle uppercase tracking-wider">
               Image Management & Uploads
             </h2>
-            <p className="text-xs text-[#355968]">
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
               Upload images directly to server storage (/uploads), validate remote image URLs, and preview media.
             </p>
           </div>
 
           {imageUploadFeedback && (
-            <div className="p-3.5 rounded-2xl bg-[#dff1ff] border border-[#a2ddfc] text-[#0369a1] text-xs font-medium">
+            <div className="p-3.5 rounded-2xl bg-[#dff1ff] dark:bg-[#0E2B42] border border-[#a2ddfc] dark:border-[#38BDF8]/35 text-[#0369A1] dark:text-[#38BDF8] text-xs font-medium">
               {imageUploadFeedback}
             </div>
           )}
 
           {/* Upload Widget */}
           <div className="p-6 rounded-3xl liquid-glass space-y-4">
-            <h3 className="heading-font text-xs font-bold text-[#0f2c38] uppercase tracking-wider">
+            <h3 className="heading-font text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
               Direct File Upload to Server
             </h3>
-            <label className="border-2 border-dashed border-[#0d9488]/35 hover:border-[#0d9488] rounded-3xl p-8 flex flex-col items-center justify-center cursor-pointer transition-colors bg-white/55">
-              <Upload className="w-8 h-8 text-[#0284c7] mb-2" />
-              <span className="text-sm font-bold text-[#0f2c38]">Click or drag an image here to upload</span>
-              <span className="text-xs text-[#4a6f7d] mt-1">Supports PNG, JPEG, WEBP, SVG (up to 8MB)</span>
+            <label className="border-2 border-dashed border-[#0D9488]/35 dark:border-[#2DD4BF]/40 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] rounded-3xl p-8 flex flex-col items-center justify-center cursor-pointer transition-colors bg-white/55 dark:bg-[#0F1C27]/70">
+              <Upload className="w-8 h-8 text-[#1D6FA5] dark:text-[#38BDF8] mb-2" />
+              <span className="text-sm font-bold text-[#0C212C] dark:text-[#ECF4F8]">Click or drag an image here to upload</span>
+              <span className="text-xs text-[#526C7B] dark:text-[#9BB3C1] mt-1">Supports PNG, JPEG, WEBP, SVG (up to 8MB)</span>
               <input
                 type="file"
                 accept="image/*"
@@ -1155,7 +1155,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* URL Tester */}
           <div className="p-6 rounded-3xl liquid-glass space-y-4">
-            <h3 className="heading-font text-xs font-bold text-[#0f2c38] uppercase tracking-wider">
+            <h3 className="heading-font text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
               Test & Preview Image URL
             </h3>
             <div className="flex gap-2">
@@ -1164,7 +1164,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 placeholder="https://example.com/cover.png"
                 value={testImageUrl}
                 onChange={(e) => setTestImageUrl(e.target.value)}
-                className="w-full min-h-[44px] bg-white/80 text-xs text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 font-mono outline-none focus:border-[#0d9488]"
+                className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] font-mono outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
               />
             </div>
             {testImageUrl && (
@@ -1173,7 +1173,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   src={testImageUrl}
                   alt="Test preview"
                   referrerPolicy="no-referrer"
-                  className="max-h-60 rounded-2xl object-contain border border-white"
+                  className="max-h-60 rounded-2xl object-contain border border-white dark:border-[#24394B]"
                   onError={() =>
                     setImageUploadFeedback('Gagal memuat pratinjau gambar. Pastikan URL valid atau tidak diblokir CORS.')
                   }
@@ -1188,16 +1188,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {activeSection === 'settings' && (
         <div className="space-y-6">
           <div>
-            <h2 className="heading-font text-lg font-extrabold text-[#0f2c38] text-3d-subtle uppercase tracking-wider">
+            <h2 className="heading-font text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle uppercase tracking-wider">
               Website Settings
             </h2>
-            <p className="text-xs text-[#355968]">
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
               Configure repository branding, global download toggles, and system maintenance mode.
             </p>
           </div>
 
           {settingsFeedback && (
-            <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+            <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-[#0C332B] border border-emerald-200 dark:border-emerald-500/35 text-emerald-800 dark:text-emerald-200 text-xs font-medium">
               {settingsFeedback}
             </div>
           )}
@@ -1205,31 +1205,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {settings && (
             <form onSubmit={handleSaveSettings} className="p-6 rounded-3xl liquid-glass space-y-4">
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Site Name
                 </label>
                 <input
                   type="text"
                   value={settings.siteName}
                   onChange={(e) => setSettings({ ...settings, siteName: e.target.value })}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Site Description
                 </label>
                 <input
                   type="text"
                   value={settings.siteDescription}
                   onChange={(e) => setSettings({ ...settings, siteDescription: e.target.value })}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Announcement Banner (Optional)
                 </label>
                 <input
@@ -1237,12 +1237,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   placeholder="e.g. Server maintenance scheduled for midnight UTC"
                   value={settings.announcement || ''}
                   onChange={(e) => setSettings({ ...settings, announcement: e.target.value })}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-4">
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#355968] font-medium">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#365261] dark:text-[#A9C0CD] font-medium">
                   <input
                     type="checkbox"
                     checked={settings.enableDownloads}
@@ -1252,7 +1252,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <span>Enable Public Downloads</span>
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#355968] font-medium">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#365261] dark:text-[#A9C0CD] font-medium">
                   <input
                     type="checkbox"
                     checked={settings.maintenanceMode}
@@ -1263,7 +1263,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </label>
               </div>
 
-              <div className="pt-4 border-t border-[#0f2c38]/10 flex justify-end">
+              <div className="pt-4 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10 flex justify-end">
                 <button
                   type="submit"
                   className="min-h-[44px] px-6 py-2.5 rounded-2xl liquid-glass-button text-xs font-bold text-white cursor-pointer"
@@ -1280,62 +1280,62 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {activeSection === 'account' && (
         <div className="space-y-6">
           <div>
-            <h2 className="heading-font text-lg font-extrabold text-[#0f2c38] text-3d-subtle uppercase tracking-wider">
+            <h2 className="heading-font text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle uppercase tracking-wider">
               Administrator Authentication
             </h2>
-            <p className="text-xs text-[#355968]">
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
               Your administrative session is protected by Supabase Authentication with Row-Level Security and Role-Based Authorization.
             </p>
           </div>
 
           <div className="p-6 rounded-3xl liquid-glass space-y-5 max-w-xl">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#0f2c38]/10">
-              <div className="w-12 h-12 rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#0d9488]">
+            <div className="flex items-center gap-3 pb-4 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
+              <div className="w-12 h-12 rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#0D9488] dark:text-[#2DD4BF]">
                 <Shield className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#0f2c38] flex flex-wrap items-center gap-2">
+                <h3 className="text-sm font-bold text-[#0C212C] dark:text-[#ECF4F8] flex flex-wrap items-center gap-2">
                   <span>{adminUsername}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-[#0C332B] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/35 text-[10px] font-bold">
                     Authorized Admin
                   </span>
                 </h3>
-                <p className="text-xs text-[#4a6f7d] mt-0.5">Supabase Auth Provider (Email & Password)</p>
+                <p className="text-xs text-[#526C7B] dark:text-[#9BB3C1] mt-0.5">Supabase Auth Provider (Email & Password)</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3.5 rounded-2xl liquid-glass-subtle space-y-1">
-                <span className="text-[11px] text-[#4a6f7d] uppercase font-semibold block">Primary Admin</span>
-                <span className="text-[#0f2c38] font-mono text-[11px] font-semibold break-all">{PRIMARY_ADMIN_EMAIL}</span>
+                <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] uppercase font-semibold block">Primary Admin</span>
+                <span className="text-[#0C212C] dark:text-[#ECF4F8] font-mono text-[11px] font-semibold break-all">{PRIMARY_ADMIN_EMAIL}</span>
               </div>
 
               <div className="p-3.5 rounded-2xl liquid-glass-subtle space-y-1">
-                <span className="text-[11px] text-[#4a6f7d] uppercase font-semibold block">Session Persistence</span>
-                <span className="text-[#0d9488] font-semibold flex items-center gap-1.5">
+                <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] uppercase font-semibold block">Session Persistence</span>
+                <span className="text-[#0D9488] dark:text-[#2DD4BF] font-semibold flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5" />
                   <span>Retained Across Sessions</span>
                 </span>
               </div>
 
               <div className="p-3.5 rounded-2xl liquid-glass-subtle space-y-1">
-                <span className="text-[11px] text-[#4a6f7d] uppercase font-semibold block">Access Role</span>
-                <span className="text-[#0f2c38] font-semibold">Full Repository CMS & Downloads</span>
+                <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] uppercase font-semibold block">Access Role</span>
+                <span className="text-[#0C212C] dark:text-[#ECF4F8] font-semibold">Full Repository CMS & Downloads</span>
               </div>
 
               <div className="p-3.5 rounded-2xl liquid-glass-subtle space-y-1">
-                <span className="text-[#355968] font-mono text-[11px]">
+                <span className="text-[#365261] dark:text-[#A9C0CD] font-mono text-[11px]">
                   Bearer ••••••••{(adminToken || '').slice(-6) || 'active'}
                 </span>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#0f2c38]/10 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-[#4a6f7d]">Want to terminate this session?</span>
+            <div className="pt-3 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-[#526C7B] dark:text-[#9BB3C1]">Want to terminate this session?</span>
               <button
                 type="button"
                 onClick={onLogout}
-                className="min-h-[42px] flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition-colors cursor-pointer"
+                className="min-h-[42px] flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-rose-50 dark:bg-[#3A141D] hover:bg-rose-100 dark:hover:bg-[#4C1A26] border border-rose-200 dark:border-rose-500/35 text-rose-700 dark:text-rose-300 text-xs font-semibold transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out of Admin</span>
@@ -1351,11 +1351,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Top Actions & Summary */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-3xl liquid-glass">
             <div>
-              <h2 className="heading-font text-lg font-extrabold text-[#0f2c38] text-3d-subtle flex items-center gap-2">
-                <Crown className="w-5 h-5 text-amber-600" />
+              <h2 className="heading-font text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle flex items-center gap-2">
+                <Crown className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                 <span>Manajemen Game Premium &amp; Link Paket</span>
               </h2>
-              <p className="text-xs text-[#355968] mt-1">
+              <p className="text-xs text-[#365261] dark:text-[#A9C0CD] mt-1">
                 Atur katalog game premium, pilihan durasi (mis. 30 Hari = Rp 20.000 &amp; Lifetime = Rp 30.000), serta link pembayaran yang sudah mencakup file unduhan.
               </p>
             </div>
@@ -1376,10 +1376,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div
               className={`p-4 sm:p-5 rounded-3xl border text-xs space-y-3 ${
                 premiumSyncNotice.type === 'success'
-                  ? 'bg-[#DCFCE7] border-[#86EFAC] text-[#0F5132]'
+                  ? 'bg-[#DCFCE7] dark:bg-[#0E3325] border-[#86EFAC] dark:border-[#22C55E]/35 text-[#0F5132] dark:text-[#6EE7B7]'
                   : premiumSyncNotice.type === 'error'
-                  ? 'bg-[#FFE4E6] border-[#FDA4AF] text-[#9F1239]'
-                  : 'bg-[#FEF3C7] border-[#FCD34D] text-[#7C4A03]'
+                  ? 'bg-[#FFE4E6] dark:bg-[#3A141D] border-[#FDA4AF] dark:border-[#FB7185]/35 text-[#9F1239] dark:text-[#FDA4AF]'
+                  : 'bg-[#FEF3C7] dark:bg-[#2C210B] border-[#FCD34D] dark:border-[#FBBF24]/35 text-[#7C4A03] dark:text-[#FCD34D]'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -1387,13 +1387,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setPremiumSyncNotice(null)}
-                  className="px-2.5 py-1 rounded-xl bg-white border border-[#D3DDE3] text-[#10242E] font-bold text-[11px] cursor-pointer flex-shrink-0"
+                  className="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111F2C] border border-[#D3DDE3] dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] font-bold text-[11px] cursor-pointer flex-shrink-0"
                 >
                   Tutup
                 </button>
               </div>
               {premiumSyncNotice.showSql && (
-                <div className="space-y-2 pt-2 border-t border-[#D97706]/25">
+                <div className="space-y-2 pt-2 border-t border-[#D97706]/25 dark:border-[#FBBF24]/30">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-[11px] uppercase tracking-wider">
                       SQL Migrasi Tabel Supabase (public.premium_games)
@@ -1407,7 +1407,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <span>{copiedSql ? 'SQL Tersalin!' : 'Salin SQL Migrasi Supabase'}</span>
                     </button>
                   </div>
-                  <pre className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D3DDE3] text-[#10242E] font-mono text-[10px] overflow-x-auto max-h-40">
+                  <pre className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#0D1822] border border-[#D3DDE3] dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] font-mono text-[10px] overflow-x-auto max-h-40">
                     {PREMIUM_GAMES_SQL_MIGRATION}
                   </pre>
                 </div>
@@ -1418,20 +1418,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Quick Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <div className="p-4 rounded-3xl liquid-glass-card space-y-1">
-              <span className="text-[11px] text-[#4a6f7d] uppercase font-semibold">Total Game Premium</span>
-              <div className="text-2xl font-extrabold text-[#0f2c38] font-mono">{premiumGames.length}</div>
+              <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] uppercase font-semibold">Total Game Premium</span>
+              <div className="text-2xl font-extrabold text-[#0C212C] dark:text-[#ECF4F8] font-mono">{premiumGames.length}</div>
             </div>
 
             <div className="p-4 rounded-3xl liquid-glass-card space-y-1">
-              <span className="text-[11px] text-[#4a6f7d] uppercase font-semibold">Produk Aktif</span>
-              <div className="text-2xl font-extrabold text-[#0d9488] font-mono">
+              <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] uppercase font-semibold">Produk Aktif</span>
+              <div className="text-2xl font-extrabold text-[#0D9488] dark:text-[#2DD4BF] font-mono">
                 {premiumGames.filter((g) => g.isActive).length}
               </div>
             </div>
 
             <div className="p-4 rounded-3xl liquid-glass-card space-y-1">
-              <span className="text-[11px] text-[#4a6f7d] uppercase font-semibold">Total Paket Durasi</span>
-              <div className="text-2xl font-extrabold text-[#0284c7] font-mono">
+              <span className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] uppercase font-semibold">Total Paket Durasi</span>
+              <div className="text-2xl font-extrabold text-[#1D6FA5] dark:text-[#38BDF8] font-mono">
                 {premiumGames.reduce((acc, g) => acc + (g.paymentPlans?.length || 0), 0)}
               </div>
             </div>
@@ -1439,21 +1439,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* Premium Games Table */}
           <div className="rounded-3xl liquid-glass overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#0f2c38]/10 flex items-center justify-between">
-              <h3 className="heading-font text-sm font-extrabold text-[#0f2c38] uppercase tracking-wider flex items-center gap-2">
+            <div className="p-4 sm:p-5 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10 flex items-center justify-between">
+              <h3 className="heading-font text-sm font-extrabold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider flex items-center gap-2">
                 <span>Daftar Produk Premium</span>
-                <span className="text-xs font-mono text-[#0284c7]">({premiumGames.length})</span>
+                <span className="text-xs font-mono text-[#1D6FA5] dark:text-[#38BDF8]">({premiumGames.length})</span>
               </h3>
             </div>
 
             {premiumGames.length === 0 ? (
-              <div className="text-center py-12 text-[#4a6f7d] text-xs">
+              <div className="text-center py-12 text-[#526C7B] dark:text-[#9BB3C1] text-xs">
                 Belum ada produk game premium yang terdaftar. Klik "Tambah Game Premium" untuk menambahkan.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-white/50 text-[#4a6f7d] border-b border-[#0f2c38]/10">
+                  <thead className="bg-white/50 dark:bg-[#0F1C27]/65 text-[#526C7B] dark:text-[#9BB3C1] border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
                     <tr>
                       <th className="py-3 px-4">Game</th>
                       <th className="py-3 px-4">Paket Durasi &amp; Harga</th>
@@ -1463,12 +1463,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <th className="py-3 px-4 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#0f2c38]/10 text-[#355968]">
+                  <tbody className="divide-y divide-[#0C212C]/10 dark:divide-[#ECF4F8]/10 text-[#365261] dark:text-[#A9C0CD]">
                     {premiumGames.map((game) => (
-                      <tr key={game.id} className="hover:bg-white/40 transition-colors">
+                      <tr key={game.id} className="hover:bg-white/40 dark:hover:bg-[#162837]/60 transition-colors">
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-[#E3F2F0] border border-white flex-shrink-0 flex items-center justify-center">
+                            <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-[#E3F2F0] dark:bg-[#112733] border border-white dark:border-[#24394B] flex-shrink-0 flex items-center justify-center">
                               {resolvePremiumIconUrl(game) ? (
                                 <img
                                   src={resolvePremiumIconUrl(game)}
@@ -1477,12 +1477,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <Crown className="w-5 h-5 text-[#0d9488]" />
+                                <Crown className="w-5 h-5 text-[#0D9488] dark:text-[#2DD4BF]" />
                               )}
                             </div>
                             <div>
-                              <span className="font-bold text-[#0f2c38] block">{game.title}</span>
-                              <span className="text-[10px] text-[#4a6f7d] font-mono">/{game.slug}</span>
+                              <span className="font-bold text-[#0C212C] dark:text-[#ECF4F8] block">{game.title}</span>
+                              <span className="text-[10px] text-[#526C7B] dark:text-[#9BB3C1] font-mono">/{game.slug}</span>
                             </div>
                           </div>
                         </td>
@@ -1492,19 +1492,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               game.paymentPlans.map((plan) => (
                                 <span
                                   key={plan.id}
-                                  className="px-2 py-0.5 rounded-lg bg-[#d7f5eb] text-[#0f766e] border border-[#99e8cc] font-mono text-[10px] font-bold"
+                                  className="px-2 py-0.5 rounded-lg bg-[#d7f5eb] dark:bg-[#0C3535] text-[#0F766E] dark:text-[#5EEAD4] border border-[#99e8cc] dark:border-[#2DD4BF]/30 font-mono text-[10px] font-bold"
                                 >
                                   {plan.label}: {formatRupiah(plan.price)}
                                 </span>
                               ))
                             ) : (
-                              <span className="font-mono font-bold text-[#0f766e]">
+                              <span className="font-mono font-bold text-[#0F766E] dark:text-[#5EEAD4]">
                                 {formatRupiah(getStartingPrice(game))}
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-4 font-mono text-[11px] text-[#355968]">
+                        <td className="py-3 px-4 font-mono text-[11px] text-[#365261] dark:text-[#A9C0CD]">
                           {game.version} • {game.fileSize}
                         </td>
                         <td className="py-3 px-4">
@@ -1512,8 +1512,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             onClick={() => handleTogglePremiumActive(game)}
                             className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold cursor-pointer border transition-colors ${
                               game.isActive
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                                ? 'bg-emerald-50 dark:bg-[#0C332B] text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/35 hover:bg-emerald-100 dark:hover:bg-[#114238]'
+                                : 'bg-rose-50 dark:bg-[#3A141D] text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/35 hover:bg-rose-100 dark:hover:bg-[#4C1A26]'
                             }`}
                           >
                             {game.isActive ? 'Aktif' : 'Nonaktif'}
@@ -1523,8 +1523,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <span
                             className={`px-2 py-0.5 rounded-md text-[10px] font-mono ${
                               game.visibility === 'published'
-                                ? 'text-[#0f766e] bg-[#d7f5eb]'
-                                : 'text-[#4a6f7d] bg-white/70'
+                                ? 'text-[#0F766E] dark:text-[#5EEAD4] bg-[#d7f5eb] dark:bg-[#0C3535]'
+                                : 'text-[#526C7B] dark:text-[#9BB3C1] bg-white/70 dark:bg-[#111F2C]/75'
                             }`}
                           >
                             {game.visibility || 'published'}
@@ -1535,14 +1535,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyPremiumUrl(game)}
-                              className="p-2 rounded-xl liquid-glass-subtle text-[#0D9488] hover:text-[#10242E] cursor-pointer flex items-center gap-1 text-[11px] font-bold"
+                              className="p-2 rounded-xl liquid-glass-subtle text-[#0D9488] dark:text-[#2DD4BF] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer flex items-center gap-1 text-[11px] font-bold"
                               title="Salin Link Game Premium"
                               aria-label={`Salin link ${game.title}`}
                             >
                               {copiedPremiumSlug === game.id ? (
                                 <>
-                                  <Check className="w-3.5 h-3.5 text-[#0D9488]" />
-                                  <span className="hidden sm:inline text-[#0D9488]">Tersalin</span>
+                                  <Check className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
+                                  <span className="hidden sm:inline text-[#0D9488] dark:text-[#2DD4BF]">Tersalin</span>
                                 </>
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
@@ -1553,7 +1553,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 setEditingPremiumGame(game);
                                 setIsPremiumModalOpen(true);
                               }}
-                              className="p-2 rounded-xl liquid-glass-subtle text-[#1D6FA5] cursor-pointer"
+                              className="p-2 rounded-xl liquid-glass-subtle text-[#1D6FA5] dark:text-[#38BDF8] cursor-pointer"
                               title="Edit Produk"
                               aria-label={`Edit ${game.title}`}
                             >
@@ -1561,7 +1561,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             </button>
                             <button
                               onClick={() => setDeletingPremiumGame(game)}
-                              className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 cursor-pointer"
+                              className="p-2 rounded-xl bg-rose-50 dark:bg-[#3A141D] hover:bg-rose-100 dark:hover:bg-[#4C1A26] text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/35 cursor-pointer"
                               title="Hapus Produk"
                               aria-label={`Hapus ${game.title}`}
                             >
@@ -1593,27 +1593,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Delete Premium Game Confirmation Dialog */}
       {deletingPremiumGame && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0f2c38]/30 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md"
           onClick={() => setDeletingPremiumGame(null)}
         >
           <div
             className="w-full max-w-md liquid-glass rounded-t-[28px] sm:rounded-3xl p-6 shadow-2xl text-left space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 text-rose-600">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
               <AlertTriangle className="w-6 h-6" />
-              <h3 className="heading-font text-base font-extrabold text-[#0f2c38] uppercase tracking-wider">
+              <h3 className="heading-font text-base font-extrabold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
                 Hapus Game Premium
               </h3>
             </div>
-            <p className="text-xs text-[#355968]">
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
               Apakah Anda yakin ingin menghapus produk game premium{' '}
-              <strong className="text-[#0f2c38] font-bold">{deletingPremiumGame.title}</strong>? Tindakan ini tidak dapat dibatalkan.
+              <strong className="text-[#0C212C] dark:text-[#ECF4F8] font-bold">{deletingPremiumGame.title}</strong>? Tindakan ini tidak dapat dibatalkan.
             </p>
             <div className="flex justify-end gap-2.5 pt-2">
               <button
                 onClick={() => setDeletingPremiumGame(null)}
-                className="min-h-[42px] px-4 py-2 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#355968] cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] cursor-pointer"
               >
                 Batal
               </button>
@@ -1645,27 +1645,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Delete Item Confirmation Dialog */}
       {deletingItem && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0f2c38]/30 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md"
           onClick={() => setDeletingItem(null)}
         >
           <div
             className="w-full max-w-md liquid-glass rounded-t-[28px] sm:rounded-3xl p-6 shadow-2xl text-left space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 text-rose-600">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
               <AlertTriangle className="w-6 h-6" />
-              <h3 className="heading-font text-base font-extrabold text-[#0f2c38] uppercase tracking-wider">
+              <h3 className="heading-font text-base font-extrabold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
                 Confirm Deletion
               </h3>
             </div>
-            <p className="text-xs text-[#355968]">
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
               Are you sure you want to permanently delete{' '}
-              <strong className="text-[#0f2c38] font-bold">{deletingItem.title}</strong>? This action cannot be undone and will remove it from the public repository.
+              <strong className="text-[#0C212C] dark:text-[#ECF4F8] font-bold">{deletingItem.title}</strong>? This action cannot be undone and will remove it from the public repository.
             </p>
             <div className="flex justify-end gap-2.5 pt-2">
               <button
                 onClick={() => setDeletingItem(null)}
-                className="min-h-[42px] px-4 py-2 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#355968] cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1683,26 +1683,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Delete Category Confirmation Dialog */}
       {deletingCategory && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0f2c38]/30 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md"
           onClick={() => setDeletingCategory(null)}
         >
           <div
             className="w-full max-w-md liquid-glass rounded-t-[28px] sm:rounded-3xl p-6 shadow-2xl text-left space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 text-rose-600">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
               <AlertTriangle className="w-6 h-6" />
-              <h3 className="heading-font text-base font-extrabold text-[#0f2c38] uppercase tracking-wider">
+              <h3 className="heading-font text-base font-extrabold text-[#0C212C] dark:text-[#ECF4F8] uppercase tracking-wider">
                 Delete Category
               </h3>
             </div>
-            <p className="text-xs text-[#355968]">
-              Are you sure you want to delete category <strong className="text-[#0f2c38]">{deletingCategory.name}</strong>?
+            <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
+              Are you sure you want to delete category <strong className="text-[#0C212C] dark:text-[#ECF4F8]">{deletingCategory.name}</strong>?
             </p>
             <div className="flex justify-end gap-2.5 pt-2">
               <button
                 onClick={() => setDeletingCategory(null)}
-                className="min-h-[42px] px-4 py-2 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#355968] cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] cursor-pointer"
               >
                 Cancel
               </button>

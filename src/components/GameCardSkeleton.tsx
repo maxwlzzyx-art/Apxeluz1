@@ -16,41 +16,39 @@ export const GameCardSkeleton: React.FC<GameCardSkeletonProps> = ({
     <div
       aria-hidden="true"
       className={`relative flex flex-col rounded-3xl liquid-glass-card perf-card overflow-hidden text-left snap-start pointer-events-none select-none ${
-        fluid ? 'w-full' : 'flex-shrink-0 w-[154px] sm:w-[192px] md:w-[208px]'
+        fluid ? 'w-full' : 'flex-shrink-0 w-[160px] sm:w-[198px] md:w-[216px]'
       }`}
     >
       {/* Cover Image Glass Bezel (1:1 Aspect matching GameCard) */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#E6ECEF]/80 ring-1 ring-inset ring-black/5">
+      <div className="relative aspect-square w-full overflow-hidden bg-[#E3EBEF]/80 dark:bg-[#0D1821] ring-1 ring-inset ring-black/5 dark:ring-white/8">
         <div className="w-full h-full liquid-glass-skeleton-slot border-0 rounded-none" />
 
         {/* Top Specular Edge Gleam + Bottom Shelf Rim */}
-        <div className="absolute inset-x-0 top-0 h-px bg-white/70 pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-[#10242E]/10 pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-px bg-white/70 dark:bg-white/15 pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-[#0C212C]/10 dark:bg-black/35 pointer-events-none" />
 
-        {/* Corner Frosted Badge Skeletons */}
+        {/* Corner Frosted Indicator Skeletons */}
         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1 z-10">
           <div
-            className={`h-5 w-14 rounded-xl backdrop-blur-md liquid-glass-skeleton-slot ${
+            className={`h-5 w-14 rounded-lg backdrop-blur-md liquid-glass-skeleton-slot ${
               variant === 'premium' ? 'liquid-glass-skeleton-warm' : ''
             }`}
           />
           {(showRanking || variant === 'premium') && (
-            <div className="h-5 w-10 rounded-xl backdrop-blur-md liquid-glass-skeleton-slot" />
+            <div className="h-5 w-10 rounded-lg backdrop-blur-md liquid-glass-skeleton-slot" />
           )}
         </div>
 
         {/* Floating Bottom-Right Frosted Keycap Skeleton */}
-        <div className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-2xl bg-white/75 backdrop-blur-md border border-white/95 shadow-[0_8px_16px_-4px_rgba(16,36,46,0.16),inset_0_1.5px_0_rgba(255,255,255,1)] flex items-center justify-center">
+        <div className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-2xl glass-keycap flex items-center justify-center">
           <div className="w-4 h-4 rounded-md liquid-glass-skeleton-slot" />
         </div>
       </div>
 
       {/* Info Area Matching Free & Premium Card Proportions */}
-      <div className="p-3 sm:p-3.5 flex flex-col flex-grow justify-between gap-2">
+      <div className="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-2.5">
         <div className="space-y-1.5">
-          {/* Title line */}
           <div className="h-4 w-4/5 rounded-lg liquid-glass-skeleton-slot" />
-          {/* Version · Category · Arch line */}
           <div className="h-3 w-3/5 rounded-md liquid-glass-skeleton-slot" />
 
           {variant === 'premium' && (
@@ -62,7 +60,7 @@ export const GameCardSkeleton: React.FC<GameCardSkeletonProps> = ({
         </div>
 
         {variant === 'premium' ? (
-          <div className="pt-2 border-t border-[#10242E]/10 space-y-2">
+          <div className="pt-2.5 border-t border-[#0C212C]/8 dark:border-[#ECF4F8]/10 space-y-2">
             <div className="flex items-center justify-between">
               <div className="h-3 w-10 rounded-md liquid-glass-skeleton-slot" />
               <div className="h-3.5 w-16 rounded-md liquid-glass-skeleton-slot liquid-glass-skeleton-accent" />
@@ -73,7 +71,7 @@ export const GameCardSkeleton: React.FC<GameCardSkeletonProps> = ({
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between pt-2 border-t border-[#10242E]/10">
+          <div className="flex items-center justify-between pt-2.5 border-t border-[#0C212C]/8 dark:border-[#ECF4F8]/10">
             <div className="h-3.5 w-10 rounded-md liquid-glass-skeleton-slot liquid-glass-skeleton-warm" />
             <div className="h-3.5 w-12 rounded-md liquid-glass-skeleton-slot liquid-glass-skeleton-accent" />
           </div>

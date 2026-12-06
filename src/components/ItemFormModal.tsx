@@ -448,7 +448,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-[#0f2c38]/30 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
       <div
@@ -467,16 +467,16 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
           </div>
 
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-[#10242E]/10 gap-3">
+          <div className="flex items-center justify-between pb-4 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10 gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#0D9488] flex-shrink-0">
+              <div className="w-10 h-10 rounded-2xl liquid-glass-subtle flex items-center justify-center text-[#0D9488] dark:text-[#2DD4BF] flex-shrink-0">
                 <Package className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="heading-font text-base sm:text-lg font-extrabold text-[#10242E] text-3d-subtle uppercase tracking-tight truncate">
+                <h2 className="heading-font text-base sm:text-lg font-extrabold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle uppercase tracking-tight truncate">
                   {isEditing ? `Edit: ${initialItem?.title}` : `Publish New ${type.toUpperCase()}`}
                 </h2>
-                <p className="text-xs text-[#4A6270] truncate">
+                <p className="text-xs text-[#526C7B] dark:text-[#9BB3C1] truncate">
                   Upload packages to Supabase Storage and sync instantly with public visitors.
                 </p>
               </div>
@@ -484,7 +484,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-2xl liquid-glass-subtle text-[#4A6270] hover:text-[#10242E] cursor-pointer flex-shrink-0"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-2xl liquid-glass-subtle text-[#526C7B] dark:text-[#9BB3C1] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer flex-shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -493,13 +493,13 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
 
         {/* Upload Progress Bar Floating Banner */}
         {activeUpload && (
-          <div className="my-3 p-3.5 rounded-2xl bg-[#dff1ff] border border-[#a2ddfc] text-[#0f2c38] space-y-2">
+          <div className="my-3 p-3.5 rounded-2xl bg-[#dff1ff] dark:bg-[#0E2B42] border border-[#a2ddfc] dark:border-[#38BDF8]/35 text-[#0C212C] dark:text-[#ECF4F8] space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="flex items-center gap-2 truncate">
-                <Loader2 className="w-4 h-4 animate-spin text-[#0284c7] flex-shrink-0" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#1D6FA5] dark:text-[#38BDF8] flex-shrink-0" />
                 <span className="truncate">Uploading {activeUpload.filename} to Cloud Storage...</span>
               </span>
-              <span className="font-mono text-[#0284c7] font-bold flex-shrink-0 ml-2">
+              <span className="font-mono text-[#1D6FA5] dark:text-[#38BDF8] font-bold flex-shrink-0 ml-2">
                 {activeUpload.progress.percentage}%
               </span>
             </div>
@@ -507,9 +507,9 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               value={activeUpload.progress.percentage}
               max={100}
               aria-label={`Upload progress for ${activeUpload.filename}`}
-              className="w-full h-2 rounded-full overflow-hidden appearance-none bg-white/80 [&::-webkit-progress-bar]:bg-white/80 [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-value]:bg-[#0D9488] [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:transition-all [&::-moz-progress-bar]:bg-[#0D9488]"
+              className="w-full h-2 rounded-full overflow-hidden appearance-none bg-white/80 dark:bg-[#111F2C]/85 [&::-webkit-progress-bar]:bg-white/80 dark:[&::-webkit-progress-bar]:bg-[#132230] [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-value]:bg-[#0D9488] dark:[&::-webkit-progress-value]:bg-[#2DD4BF] [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:transition-all [&::-moz-progress-bar]:bg-[#0D9488] dark:[&::-moz-progress-bar]:bg-[#2DD4BF]"
             />
-            <div className="flex items-center justify-between text-[11px] text-[#355968]">
+            <div className="flex items-center justify-between text-[11px] text-[#365261] dark:text-[#A9C0CD]">
               <span>
                 {(activeUpload.progress.bytesTransferred / (1024 * 1024)).toFixed(1)} MB /{' '}
                 {(activeUpload.progress.totalBytes / (1024 * 1024)).toFixed(1)} MB
@@ -518,7 +518,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 <button
                   type="button"
                   onClick={activeUpload.cancel}
-                  className="text-rose-600 hover:text-rose-700 font-bold underline cursor-pointer"
+                  className="text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-200 font-bold underline cursor-pointer"
                 >
                   Cancel Upload
                 </button>
@@ -529,15 +529,15 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
 
         {/* Feedback Notices */}
         {uploadSuccessFeedback && (
-          <div className="my-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-600" />
+          <div className="my-3 p-3 rounded-2xl bg-emerald-50 dark:bg-[#0C332B] border border-emerald-200 dark:border-emerald-500/35 text-emerald-800 dark:text-emerald-200 text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>{uploadSuccessFeedback}</span>
           </div>
         )}
 
         {error && (
-          <div className="my-3 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600" />
+          <div className="my-3 p-3 rounded-2xl bg-rose-50 dark:bg-[#3A141D] border border-rose-200 dark:border-rose-500/35 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600 dark:text-rose-400" />
             <span>{error}</span>
           </div>
         )}
@@ -547,12 +547,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
           {/* Section 1: Basic Information */}
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xs font-extrabold text-[#0d9488] uppercase tracking-wider flex items-center gap-2">
+              <h3 className="text-xs font-extrabold text-[#0D9488] dark:text-[#2DD4BF] uppercase tracking-wider flex items-center gap-2">
                 <Sparkles className="w-4 h-4" />
                 <span>1. General Information</span>
               </h3>
               {/* Type Switcher */}
-              <div className="flex rounded-2xl bg-white/75 p-1 border border-white/90 shadow-xs">
+              <div className="flex rounded-2xl bg-white/75 dark:bg-[#111F2C]/80 p-1 border border-white/90 dark:border-[#24394B] shadow-xs">
                 {(['game', 'mod', 'app'] as ItemType[]).map((t) => (
                   <button
                     key={t}
@@ -561,7 +561,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                     className={`px-3 py-1 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${
                       type === t
                         ? 'liquid-glass-button text-white'
-                        : 'text-[#355968] hover:text-[#0f2c38]'
+                        : 'text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8]'
                     }`}
                   >
                     {t}
@@ -572,7 +572,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Title *
                 </label>
                 <input
@@ -581,12 +581,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="e.g. Hollow Knight Mobile"
                   value={title}
                   onChange={(e) => handleTitleChange(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   URL Slug *
                 </label>
                 <input
@@ -595,14 +595,14 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="hollow-knight-mobile"
                   value={slug}
                   onChange={(e) => setSlug(slugify(e.target.value))}
-                  className="w-full min-h-[44px] bg-white/80 text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488] font-mono text-xs"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF] font-mono text-xs"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Version *
                 </label>
                 <input
@@ -611,21 +611,21 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="v1.0.5"
                   value={version}
                   onChange={(e) => setVersion(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Category *
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 >
                   {categories.map((c) => (
-                    <option key={c.id || c.name} value={c.name} className="bg-[#f2faf7] text-[#0f2c38]">
+                    <option key={c.id || c.name} value={c.name} className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                       {c.name}
                     </option>
                   ))}
@@ -633,18 +633,18 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as any)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 >
-                  <option value="Unofficial" className="bg-[#f2faf7] text-[#0f2c38]">
+                  <option value="Unofficial" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                     Unofficial Port / Mod
                   </option>
-                  <option value="Official" className="bg-[#f2faf7] text-[#0f2c38]">
+                  <option value="Official" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                     Official Release
                   </option>
                 </select>
@@ -653,7 +653,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Developer
                 </label>
                 <input
@@ -661,12 +661,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="Team Cherry"
                   value={developer}
                   onChange={(e) => setDeveloper(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Porter / Modder
                 </label>
                 <input
@@ -674,12 +674,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="APXELUZ Port Team"
                   value={porter}
                   onChange={(e) => setPorter(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Min Android
                 </label>
                 <input
@@ -687,13 +687,13 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="Android 8.0+"
                   value={minAndroid}
                   onChange={(e) => setMinAndroid(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+              <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                 Tags (Comma separated)
               </label>
               <input
@@ -701,12 +701,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 placeholder="Metroidvania, 2D, Action, Port"
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
-                className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+              <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                 Short Description
               </label>
               <input
@@ -714,12 +714,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 placeholder="Brief one-line summary for cards"
                 value={shortDescription}
                 onChange={(e) => setShortDescription(e.target.value)}
-                className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+              <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                 Full Description
               </label>
               <textarea
@@ -727,12 +727,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 placeholder="Detailed features, controls, and installation notes..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full bg-white/80 text-sm text-[#0f2c38] placeholder-[#648896] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488] resize-none"
+                className="w-full bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] placeholder-[#5C7A8A] dark:placeholder-[#6B8899] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF] resize-none"
               />
             </div>
 
             <div className="flex flex-wrap gap-4 items-center pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#355968] font-medium">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#365261] dark:text-[#A9C0CD] font-medium">
                 <input
                   type="checkbox"
                   checked={isFeatured}
@@ -742,7 +742,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 <span>Feature in Featured Section</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#355968] font-medium">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#365261] dark:text-[#A9C0CD] font-medium">
                 <input
                   type="checkbox"
                   checked={obbRequired}
@@ -753,16 +753,16 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               </label>
 
               <div className="flex items-center gap-2 ml-auto">
-                <span className="text-xs text-[#4a6f7d] font-medium">Visibility:</span>
+                <span className="text-xs text-[#526C7B] dark:text-[#9BB3C1] font-medium">Visibility:</span>
                 <select
                   value={visibility}
                   onChange={(e) => setVisibility(e.target.value as any)}
-                  className="min-h-[38px] bg-white/80 text-xs font-semibold text-[#0f2c38] rounded-xl px-2.5 py-1 border border-white/90 focus:outline-none"
+                  className="min-h-[38px] bg-white/80 dark:bg-[#111F2C]/85 text-xs font-semibold text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-2.5 py-1 border border-white/90 dark:border-[#24394B] focus:outline-none"
                 >
-                  <option value="published" className="bg-[#f2faf7] text-[#0f2c38]">
+                  <option value="published" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                     Published
                   </option>
-                  <option value="draft" className="bg-[#f2faf7] text-[#0f2c38]">
+                  <option value="draft" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                     Draft (Hidden)
                   </option>
                 </select>
@@ -771,13 +771,13 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
           </div>
 
           {/* Section 2: Package File Upload & Cloud Storage */}
-          <div className="space-y-4 pt-4 border-t border-[#0f2c38]/10">
+          <div className="space-y-4 pt-4 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-extrabold text-[#0284c7] uppercase tracking-wider flex items-center gap-2">
+              <h3 className="text-xs font-extrabold text-[#1D6FA5] dark:text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
                 <HardDrive className="w-4 h-4" />
                 <span>2. Package Upload (Supabase Storage)</span>
               </h3>
-              <span className="text-[11px] text-[#0d9488] font-semibold">
+              <span className="text-[11px] text-[#0D9488] dark:text-[#2DD4BF] font-semibold">
                 Storage Bucket: apps
               </span>
             </div>
@@ -786,10 +786,10 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             <div className="p-4 rounded-2xl liquid-glass-subtle space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-bold text-[#0f2c38] block">
+                  <span className="text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] block">
                     Upload Package File (.APK, .ZIP, .JAR, .OBB)
                   </span>
-                  <span className="text-[11px] text-[#355968]">
+                  <span className="text-[11px] text-[#365261] dark:text-[#A9C0CD]">
                     Directly uploads to Supabase Storage with percentage progress and permanent cloud delivery.
                   </span>
                 </div>
@@ -809,7 +809,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* File size value + Unit Selector (MB / GB) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl liquid-glass-subtle">
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   File Size (Number) *
                 </label>
                 <input
@@ -818,55 +818,55 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   required
                   value={fileSizeValue}
                   onChange={(e) => setFileSizeValue(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                   placeholder="e.g. 850 or 2.5"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                   Unit Selector (MB / GB) *
                 </label>
                 <select
                   value={fileSizeUnit}
                   onChange={(e) => setFileSizeUnit(e.target.value as 'MB' | 'GB')}
-                  className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488] font-bold"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF] font-bold"
                 >
-                  <option value="MB" className="bg-[#f2faf7] text-[#0f2c38]">
+                  <option value="MB" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                     MB (Megabytes)
                   </option>
-                  <option value="GB" className="bg-[#f2faf7] text-[#0f2c38]">
+                  <option value="GB" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                     GB (Gigabytes)
                   </option>
                 </select>
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#4a6f7d] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-[#526C7B] dark:text-[#9BB3C1] uppercase block mb-1">
                   Formatted Public Display
                 </label>
-                <div className="h-[44px] rounded-2xl bg-white/90 border border-white flex items-center px-4 font-mono font-bold text-[#0d9488]">
+                <div className="h-[44px] rounded-2xl bg-white/90 dark:bg-[#132331]/90 border border-white dark:border-[#24394B] flex items-center px-4 font-mono font-bold text-[#0D9488] dark:text-[#2DD4BF]">
                   {formattedSize}
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-[#0f2c38] uppercase block mb-1">
+              <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                 Architecture
               </label>
               <select
                 value={architecture}
                 onChange={(e) => setArchitecture(e.target.value)}
-                className="w-full min-h-[44px] bg-white/80 text-sm text-[#0f2c38] rounded-2xl px-3.5 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-sm text-[#0C212C] dark:text-[#ECF4F8] rounded-2xl px-3.5 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
               >
-                <option value="ARM64" className="bg-[#f2faf7] text-[#0f2c38]">
+                <option value="ARM64" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                   ARM64 (64-bit)
                 </option>
-                <option value="ARM32" className="bg-[#f2faf7] text-[#0f2c38]">
+                <option value="ARM32" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                   ARM32 (32-bit)
                 </option>
-                <option value="Universal" className="bg-[#f2faf7] text-[#0f2c38]">
+                <option value="Universal" className="bg-[#f2faf7] dark:bg-[#0F1A23] text-[#0C212C] dark:text-[#ECF4F8]">
                   Universal (ARM64 / ARM32)
                 </option>
               </select>
@@ -875,16 +875,16 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* Primary Download Destination */}
             <div className="p-4 rounded-2xl liquid-glass-subtle space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0d9488] uppercase flex items-center gap-1.5">
+                <span className="text-xs font-bold text-[#0D9488] dark:text-[#2DD4BF] uppercase flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#0d9488]" />
                   Primary Download Destination (Active)
                 </span>
-                <span className="text-[10px] text-[#4a6f7d] font-mono">Default Target</span>
+                <span className="text-[10px] text-[#526C7B] dark:text-[#9BB3C1] font-mono">Default Target</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div className="sm:col-span-1">
-                  <label className="text-[10px] font-bold text-[#0f2c38] uppercase block mb-1">
+                  <label className="text-[10px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                     Label / Provider *
                   </label>
                   <input
@@ -893,12 +893,12 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                     placeholder="e.g. Supabase Storage"
                     value={primaryName}
                     onChange={(e) => setPrimaryName(e.target.value)}
-                    className="w-full min-h-[42px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-3 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488]"
+                    className="w-full min-h-[42px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-3 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] font-bold text-[#0f2c38] uppercase block mb-1">
+                  <label className="text-[10px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase block mb-1">
                     Destination URL (HTTP / HTTPS / Storage URL) *
                   </label>
                   <input
@@ -907,7 +907,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                     placeholder="https://... or Supabase storage URL"
                     value={primaryUrl}
                     onChange={(e) => setPrimaryUrl(e.target.value)}
-                    className="w-full min-h-[42px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-3 py-2.5 border border-white/90 focus:outline-none focus:border-[#0d9488] font-mono"
+                    className="w-full min-h-[42px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-3 py-2.5 border border-white/90 dark:border-[#24394B] focus:outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF] font-mono"
                   />
                 </div>
               </div>
@@ -918,7 +918,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="Optional notes: e.g. Direct Supabase Storage CDN • Zero Queue"
                   value={downloadNotes}
                   onChange={(e) => setDownloadNotes(e.target.value)}
-                  className="w-full bg-white/70 text-[11px] text-[#355968] rounded-xl px-3 py-2 border border-white/85 placeholder-[#648896]"
+                  className="w-full bg-white/70 dark:bg-[#111F2C]/75 text-[11px] text-[#365261] dark:text-[#A9C0CD] rounded-xl px-3 py-2 border border-white/85 dark:border-[#223647] placeholder-[#5C7A8A] dark:placeholder-[#6B8899]"
                 />
               </div>
             </div>
@@ -926,28 +926,28 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* Multiple Download Mirrors & Presets */}
             <div className="space-y-3 pt-1">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[#0f2c38] uppercase">
+                <span className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase">
                   Alternative Download Mirrors ({altLinks.length})
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     onClick={() => handleAddAltLink('Google Drive')}
-                    className="px-3 py-1.5 rounded-xl liquid-glass-button-secondary text-[11px] font-semibold text-[#0f2c38] cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl liquid-glass-button-secondary text-[11px] font-semibold text-[#0C212C] dark:text-[#ECF4F8] cursor-pointer"
                   >
                     + Google Drive
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAddAltLink('MediaFire')}
-                    className="px-3 py-1.5 rounded-xl liquid-glass-button-secondary text-[11px] font-semibold text-[#0f2c38] cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl liquid-glass-button-secondary text-[11px] font-semibold text-[#0C212C] dark:text-[#ECF4F8] cursor-pointer"
                   >
                     + MediaFire
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAddAltLink('Custom Mirror')}
-                    className="px-3 py-1.5 rounded-xl bg-[#dff1ff] text-[11px] font-bold text-[#0284c7] border border-[#a2ddfc] hover:bg-[#cde8fc] transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#dff1ff] dark:bg-[#0E2B42] text-[11px] font-bold text-[#1D6FA5] dark:text-[#38BDF8] border border-[#a2ddfc] dark:border-[#38BDF8]/35 hover:bg-[#cde8fc] dark:hover:bg-[#133856] transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Add Mirror</span>
@@ -956,7 +956,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               </div>
 
               {altLinks.length === 0 ? (
-                <div className="p-3 text-center rounded-xl bg-white/55 border border-dashed border-[#0f2c38]/20 text-xs text-[#4a6f7d]">
+                <div className="p-3 text-center rounded-xl bg-white/55 dark:bg-[#0F1C27]/70 border border-dashed border-[#0C212C]/20 dark:border-[#ECF4F8]/20 text-xs text-[#526C7B] dark:text-[#9BB3C1]">
                   No alternative mirrors added yet. Click above to add Google Drive, MediaFire, or custom mirrors.
                 </div>
               ) : (
@@ -976,7 +976,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                             updated[idx].name = e.target.value;
                             setAltLinks(updated);
                           }}
-                          className="w-full min-h-[40px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-2.5 py-2 border border-white/90 focus:outline-none"
+                          className="w-full min-h-[40px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-2.5 py-2 border border-white/90 dark:border-[#24394B] focus:outline-none"
                         />
                       </div>
                       <div className="w-full sm:flex-grow">
@@ -989,14 +989,14 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                             updated[idx].url = e.target.value;
                             setAltLinks(updated);
                           }}
-                          className="w-full min-h-[40px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-2.5 py-2 border border-white/90 font-mono focus:outline-none"
+                          className="w-full min-h-[40px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-2.5 py-2 border border-white/90 dark:border-[#24394B] font-mono focus:outline-none"
                         />
                       </div>
                       <div className="flex items-center gap-1.5 self-end sm:self-auto flex-shrink-0">
                         <button
                           type="button"
                           onClick={() => handleSetPrimary(idx)}
-                          className="px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-[#0d9488] text-[10px] text-[#0f2c38] hover:text-white font-bold border border-white transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-[#111F2C]/85 hover:bg-[#0d9488] text-[10px] text-[#0C212C] dark:text-[#ECF4F8] hover:text-white font-bold border border-white dark:border-[#24394B] transition-colors cursor-pointer"
                           title="Set this mirror as the primary destination"
                         >
                           Set Primary
@@ -1004,7 +1004,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRemoveAltLink(idx)}
-                          className="p-2 text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+                          className="p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#3A141D] rounded-xl transition-colors cursor-pointer"
                           title="Delete mirror"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1019,19 +1019,19 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* Preserved Versions Notice */}
             {initialItem?.versions && initialItem.versions.length > 0 && (
               <div className="p-3.5 rounded-2xl liquid-glass-subtle space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0f2c38]">
-                  <History className="w-4 h-4 text-[#0284c7]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8]">
+                  <History className="w-4 h-4 text-[#1D6FA5] dark:text-[#38BDF8]" />
                   <span>Version History ({initialItem.versions.length} archived releases)</span>
                 </div>
                 <div className="space-y-1">
                   {initialItem.versions.map((v, i) => (
                     <div
                       key={v.id || i}
-                      className="text-[11px] text-[#355968] flex items-center justify-between py-1 border-b border-[#0f2c38]/10"
+                      className="text-[11px] text-[#365261] dark:text-[#A9C0CD] flex items-center justify-between py-1 border-b border-[#0C212C]/10 dark:border-[#ECF4F8]/10"
                     >
-                      <span className="font-mono text-[#0284c7] font-bold">{v.version}</span>
-                      <span className="text-[#4a6f7d]">{v.releaseDate}</span>
-                      <span className="text-[#4a6f7d]">{v.formattedFileSize || 'Unknown size'}</span>
+                      <span className="font-mono text-[#1D6FA5] dark:text-[#38BDF8] font-bold">{v.version}</span>
+                      <span className="text-[#526C7B] dark:text-[#9BB3C1]">{v.releaseDate}</span>
+                      <span className="text-[#526C7B] dark:text-[#9BB3C1]">{v.formattedFileSize || 'Unknown size'}</span>
                     </div>
                   ))}
                 </div>
@@ -1040,8 +1040,8 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
           </div>
 
           {/* Section 3: Image Management & Live Previews */}
-          <div className="space-y-4 pt-4 border-t border-[#0f2c38]/10">
-            <h3 className="text-xs font-extrabold text-[#0284c7] uppercase tracking-wider flex items-center gap-2">
+          <div className="space-y-4 pt-4 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10">
+            <h3 className="text-xs font-extrabold text-[#1D6FA5] dark:text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
               <ImageIcon className="w-4 h-4" />
               <span>3. Image Management (Cloud Storage)</span>
             </h3>
@@ -1049,10 +1049,10 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* Cover Image */}
             <div className="p-4 rounded-2xl liquid-glass-subtle space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase">
                   Main Cover / Icon Image (1:1 aspect)
                 </label>
-                <label className="cursor-pointer text-xs font-semibold text-[#0284c7] hover:underline flex items-center gap-1">
+                <label className="cursor-pointer text-xs font-semibold text-[#1D6FA5] dark:text-[#38BDF8] hover:underline flex items-center gap-1">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Upload Cover File</span>
                   <input
@@ -1065,7 +1065,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               </div>
 
               <div className="flex gap-4 items-center">
-                <div className="w-20 h-20 aspect-square rounded-xl overflow-hidden bg-white/80 border border-white flex-shrink-0">
+                <div className="w-20 h-20 aspect-square rounded-xl overflow-hidden bg-white/80 dark:bg-[#111F2C]/85 border border-white dark:border-[#24394B] flex-shrink-0">
                   <img
                     src={coverUrl}
                     alt="Cover preview"
@@ -1081,7 +1081,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="https://... cover image URL"
                   value={coverUrl}
                   onChange={(e) => setCoverUrl(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-3 py-2 border border-white/90"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-3 py-2 border border-white/90 dark:border-[#24394B]"
                 />
               </div>
             </div>
@@ -1089,10 +1089,10 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* Banner Image */}
             <div className="p-4 rounded-2xl liquid-glass-subtle space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase">
                   Banner / Hero Image
                 </label>
-                <label className="cursor-pointer text-xs font-semibold text-[#0284c7] hover:underline flex items-center gap-1">
+                <label className="cursor-pointer text-xs font-semibold text-[#1D6FA5] dark:text-[#38BDF8] hover:underline flex items-center gap-1">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Upload Banner File</span>
                   <input
@@ -1105,7 +1105,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               </div>
 
               <div className="flex gap-4 items-center">
-                <div className="w-28 h-16 rounded-xl overflow-hidden bg-white/80 border border-white flex-shrink-0">
+                <div className="w-28 h-16 rounded-xl overflow-hidden bg-white/80 dark:bg-[#111F2C]/85 border border-white dark:border-[#24394B] flex-shrink-0">
                   <img
                     src={bannerUrl}
                     alt="Banner preview"
@@ -1121,7 +1121,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="https://... banner image URL"
                   value={bannerUrl}
                   onChange={(e) => setBannerUrl(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-3 py-2 border border-white/90"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-3 py-2 border border-white/90 dark:border-[#24394B]"
                 />
               </div>
             </div>
@@ -1129,10 +1129,10 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             {/* Screenshots Gallery */}
             <div className="p-4 rounded-2xl liquid-glass-subtle space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-[#0f2c38] uppercase">
+                <label className="text-[11px] font-bold text-[#0C212C] dark:text-[#ECF4F8] uppercase">
                   Screenshots Gallery ({screenshots.length})
                 </label>
-                <label className="cursor-pointer text-xs font-semibold text-[#0284c7] hover:underline flex items-center gap-1">
+                <label className="cursor-pointer text-xs font-semibold text-[#1D6FA5] dark:text-[#38BDF8] hover:underline flex items-center gap-1">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Upload Screenshot File</span>
                   <input
@@ -1150,7 +1150,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                   placeholder="Add screenshot URL"
                   value={newScreenshotUrl}
                   onChange={(e) => setNewScreenshotUrl(e.target.value)}
-                  className="w-full min-h-[44px] bg-white/80 text-xs text-[#0f2c38] rounded-xl px-3 py-2 border border-white/90"
+                  className="w-full min-h-[44px] bg-white/80 dark:bg-[#111F2C]/85 text-xs text-[#0C212C] dark:text-[#ECF4F8] rounded-xl px-3 py-2 border border-white/90 dark:border-[#24394B]"
                 />
                 <button
                   type="button"
@@ -1165,13 +1165,13 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 {screenshots.map((shot, idx) => (
                   <div
                     key={idx}
-                    className="relative aspect-video rounded-xl overflow-hidden bg-white/80 border border-white group"
+                    className="relative aspect-video rounded-xl overflow-hidden bg-white/80 dark:bg-[#111F2C]/85 border border-white dark:border-[#24394B] group"
                   >
                     <img src={shot} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => handleRemoveScreenshot(idx)}
-                      className="absolute top-1 right-1 p-1.5 rounded-lg bg-white/90 text-rose-600 hover:bg-rose-50 cursor-pointer shadow-sm"
+                      className="absolute top-1 right-1 p-1.5 rounded-lg bg-white/90 dark:bg-[#132331]/90 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#3A141D] cursor-pointer shadow-sm"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1182,11 +1182,11 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
           </div>
 
           {/* Footer Submit Actions */}
-          <div className="pt-4 border-t border-[#0f2c38]/10 flex justify-end gap-3 flex-shrink-0">
+          <div className="pt-4 border-t border-[#0C212C]/10 dark:border-[#ECF4F8]/10 flex justify-end gap-3 flex-shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-5 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#355968] hover:text-[#0f2c38] cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-2xl liquid-glass-button-secondary text-xs font-semibold text-[#365261] dark:text-[#A9C0CD] hover:text-[#0C212C] dark:hover:text-[#ECF4F8] cursor-pointer"
             >
               Cancel
             </button>
