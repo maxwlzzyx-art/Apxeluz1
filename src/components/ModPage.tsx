@@ -18,10 +18,12 @@ import {
   ExternalLink,
   Server,
   History,
+  Layers,
 } from 'lucide-react';
 import { Game } from '../types/game';
 import { safeOpenExternalUrl } from '../utils/urlValidation';
 import { incrementDownloadCounter } from '../lib/supabaseService';
+import { sanitizeMediaList, sanitizeMediaUrl } from '../utils/mediaSanitizer';
 
 interface ModPageProps {
   slug: string;
@@ -43,6 +45,8 @@ export const ModPage: React.FC<ModPageProps> = ({
   const [activeTab, setActiveTab] = useState<'about' | 'guide' | 'changelog' | 'security'>('about');
   const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(null);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
+  const [bannerFailed, setBannerFailed] = useState(false);
+  const [coverFailed, setCoverFailed] = useState(false);
 
   const itemType =
     mod?.type ||
@@ -184,38 +188,60 @@ export const ModPage: React.FC<ModPageProps> = ({
       </div>
 
       {/* Main Frosted Glass Panel */}
-      <div className="relative rounded-3xl liquid-glass overflow-hidden">
-        {/* Hero Banner */}
-        <div className="relative h-48 sm:h-68 w-full overflow-hidden bg-[#E3F2F0] border-b border-[#D3DDE3]">
-          <img
-            src={mod.bannerUrl || mod.coverUrl}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-85 scale-105"
-          />
-          <div className="absolute inset-0 bg-[#F2F5F7]/20 pointer-events-none" />
+      {(() => {
+        const cleanBannerUrl = sanitizeMediaUrl(mod.bannerUrl);
+        const cleanCoverUrl = sanitizeMediaUrl(mod.coverUrl);
+        const heroBannerUrl = cleanBannerUrl && cleanBannerUrl !== cleanCoverUrl ? cleanBannerUrl : '';
+        const showBanner = Boolean(heroBannerUrl) && !bannerFailed;
+        const showCover = Boolean(cleanCoverUrl) && !coverFailed;
+        return (
+          <div className="relative rounded-3xl liquid-glass overflow-hidden">
+            {/* Hero Banner — rendered only when real banner exists */}
+            {showBanner ? (
+              <div className="relative aspect-video max-h-72 w-full overflow-hidden bg-[#E3F2F0] border-b border-[#D3DDE3]">
+                <img
+                  src={heroBannerUrl}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  onError={() => setBannerFailed(true)}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-[#F2F5F7]/15 pointer-events-none" />
 
-          {/* Subtle Slug Tag */}
-          <div className="absolute top-3.5 left-4 z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-mono font-semibold bg-white/85 text-[#0f2c38] border border-white backdrop-blur-md shadow-sm">
-              <LinkIcon className="w-3 h-3 text-[#0d9488]" />
-              <span>/{mod.type || itemType}/{mod.slug || slug}</span>
-            </span>
-          </div>
-        </div>
+                {/* Subtle Slug Tag */}
+                <div className="absolute top-3.5 left-4 z-10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-mono font-semibold bg-white/85 text-[#0f2c38] border border-white backdrop-blur-md shadow-sm">
+                    <LinkIcon className="w-3 h-3 text-[#0d9488]" />
+                    <span>/{mod.type || itemType}/{mod.slug || slug}</span>
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="px-5 sm:px-9 pt-5 sm:pt-6">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#355968]">
+                  <LinkIcon className="w-3 h-3 text-[#0d9488]" />
+                  <span>/{mod.type || itemType}/{mod.slug || slug}</span>
+                </span>
+              </div>
+            )}
 
-        {/* Info Header */}
-        <div className="px-5 sm:px-9 -mt-20 relative z-20 pb-6 border-b border-[#0f2c38]/10">
-          <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-end">
-            {/* Cover Art (1:1 Icon Aspect) */}
-            <div className="w-28 sm:w-36 aspect-square flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white shadow-[0_14px_32px_-8px_rgba(15,44,56,0.22)] bg-white/75 relative">
-              <img
-                src={mod.coverUrl}
-                alt={mod.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            {/* Info Header */}
+            <div className={`px-5 sm:px-9 relative z-20 pb-6 border-b border-[#0f2c38]/10 ${showBanner ? '-mt-16 sm:-mt-20' : 'pt-4'}`}>
+              <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-end">
+                {/* Cover Art (1:1 Icon Aspect) */}
+                <div className="w-28 sm:w-36 aspect-square flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white shadow-[0_14px_32px_-8px_rgba(15,44,56,0.22)] bg-[#E3F2F0] relative flex items-center justify-center">
+                  {showCover ? (
+                    <img
+                      src={cleanCoverUrl}
+                      alt={mod.title}
+                      referrerPolicy="no-referrer"
+                      onError={() => setCoverFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <Layers className="w-10 h-10 text-[#0d9488]/60" />
+                  )}
+                </div>
 
             {/* Title & Clean Unboxed Metadata */}
             <div className="flex-grow space-y-1.5">
@@ -361,34 +387,38 @@ export const ModPage: React.FC<ModPageProps> = ({
               </div>
 
               {/* Screenshots Gallery */}
-              {mod.screenshots && mod.screenshots.length > 0 && (
-                <div>
-                  <h2 className="heading-font text-sm sm:text-base font-bold text-[#0f2c38] text-3d-subtle mb-3">
-                    {typeLabel} Screenshots
-                  </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {mod.screenshots.map((shot, idx) => (
-                      <button
-                        type="button"
-                        key={idx}
-                        onClick={() => setSelectedScreenshot(shot)}
-                        className="relative aspect-video rounded-2xl overflow-hidden liquid-glass-card group cursor-pointer"
-                        aria-label={`View screenshot ${idx + 1}`}
-                      >
-                        <img
-                          src={shot}
-                          alt={`${mod.title} screenshot ${idx + 1}`}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute inset-0 bg-[#0f2c38]/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                          <Maximize2 className="w-5 h-5 text-white" />
-                        </div>
-                      </button>
-                    ))}
+              {(() => {
+                const cleanScreenshots = sanitizeMediaList(mod.screenshots);
+                if (cleanScreenshots.length === 0) return null;
+                return (
+                  <div>
+                    <h2 className="heading-font text-sm sm:text-base font-bold text-[#0f2c38] text-3d-subtle mb-3">
+                      {typeLabel} Screenshots
+                    </h2>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {cleanScreenshots.map((shot, idx) => (
+                        <button
+                          type="button"
+                          key={idx}
+                          onClick={() => setSelectedScreenshot(shot)}
+                          className="relative aspect-video rounded-2xl overflow-hidden liquid-glass-card group cursor-pointer"
+                          aria-label={`View screenshot ${idx + 1}`}
+                        >
+                          <img
+                            src={shot}
+                            alt={`${mod.title} screenshot ${idx + 1}`}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <div className="absolute inset-0 bg-[#0f2c38]/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                            <Maximize2 className="w-5 h-5 text-white" />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Mod Features */}
               {mod.features && mod.features.length > 0 && (
@@ -612,7 +642,9 @@ export const ModPage: React.FC<ModPageProps> = ({
             </div>
           )}
         </div>
-      </div>
+          </div>
+        );
+      })()}
 
       {/* Lightbox for screenshots */}
       {selectedScreenshot && (

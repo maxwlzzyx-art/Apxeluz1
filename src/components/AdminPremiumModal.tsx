@@ -21,6 +21,7 @@ import {
 } from '../utils/premiumPlans';
 import { useScrollLock } from '../utils/useScrollLock';
 import { useSwipeToClose } from '../utils/useSwipeToClose';
+import { sanitizeMediaUrl, sanitizeMediaList } from '../utils/mediaSanitizer';
 
 interface AdminPremiumModalProps {
   isOpen: boolean;
@@ -60,6 +61,8 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [iconPreviewErr, setIconPreviewErr] = useState(false);
+  const [bannerPreviewErr, setBannerPreviewErr] = useState(false);
 
   useEffect(() => {
     if (initialGame) {
@@ -68,10 +71,10 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
       setOriginalPrice(initialGame.originalPrice ? String(initialGame.originalPrice) : '');
       setShortDescription(initialGame.shortDescription || '');
       setDescription(initialGame.description || '');
-      setIconUrl(initialGame.iconUrl || '');
-      setCoverUrl(initialGame.coverUrl || '');
-      setBannerUrl(initialGame.bannerUrl || '');
-      setScreenshotsText((initialGame.screenshots || []).join('\n'));
+      setIconUrl(sanitizeMediaUrl(initialGame.iconUrl));
+      setCoverUrl(sanitizeMediaUrl(initialGame.coverUrl));
+      setBannerUrl(sanitizeMediaUrl(initialGame.bannerUrl));
+      setScreenshotsText(sanitizeMediaList(initialGame.screenshots).join('\n'));
       setVersion(initialGame.version || 'v1.0.0');
       setFileSize(initialGame.fileSize || '500 MB');
       setFeaturesText((initialGame.features || []).join('\n'));
@@ -85,22 +88,24 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
     } else {
       setTitle('');
       setSlug('');
-      setOriginalPrice('35000');
+      setOriginalPrice('');
       setShortDescription('');
       setDescription('');
       setIconUrl('');
-      setCoverUrl('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80');
-      setBannerUrl('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');
+      setCoverUrl('');
+      setBannerUrl('');
       setScreenshotsText('');
       setVersion('v1.0.0');
-      setFileSize('1.2 GB');
-      setFeaturesText('60FPS Graphics\nFull Gamepad Support');
+      setFileSize('');
+      setFeaturesText('');
       setCategory('Games');
-      setDeveloper('Independent Developer');
+      setDeveloper('');
       setIsActive(true);
       setVisibility('published');
       setPaymentPlans(buildDefaultPlansForGame(20000, 'https://apxeluz.my.id/premium-checkout'));
     }
+    setIconPreviewErr(false);
+    setBannerPreviewErr(false);
     setError(null);
   }, [initialGame, isOpen]);
 
@@ -194,10 +199,12 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
       setSaving(true);
       setError(null);
 
-      const screenshots = screenshotsText
-        .split('\n')
-        .map((s) => s.trim())
-        .filter(Boolean);
+      const screenshots = sanitizeMediaList(
+        screenshotsText
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
 
       const features = featuresText
         .split('\n')
@@ -212,14 +219,14 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
         originalPrice: originalPrice ? Number(originalPrice) : undefined,
         shortDescription: shortDescription.trim(),
         description: description.trim(),
-        iconUrl: iconUrl.trim(),
-        coverUrl: coverUrl.trim(),
-        bannerUrl: bannerUrl.trim(),
+        iconUrl: sanitizeMediaUrl(iconUrl),
+        coverUrl: sanitizeMediaUrl(coverUrl),
+        bannerUrl: sanitizeMediaUrl(bannerUrl),
         screenshots,
         downloadUrl: sanitizedPlans[0]?.paymentUrl || '',
         paymentPlans: sanitizedPlans,
         version: version.trim() || 'v1.0.0',
-        fileSize: fileSize.trim() || '500 MB',
+        fileSize: fileSize.trim() || '-',
         features,
         category: category.trim() || 'Games',
         developer: developer.trim() || 'Independent Developer',
@@ -552,50 +559,97 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-4">
             <div className="space-y-1">
               <label className="block text-xs font-semibold text-[#0f2c38]">
-                URL Icon / Cover (Rasio 1:1)
+                URL Banner Utama (Rasio 16:9 — Tampil di Side Page Detail)
               </label>
               <input
                 type="url"
-                value={iconUrl}
-                onChange={(e) => setIconUrl(e.target.value)}
-                placeholder="https://..."
+                value={bannerUrl}
+                onChange={(e) => {
+                  setBannerUrl(e.target.value);
+                  setBannerPreviewErr(false);
+                }}
+                placeholder="https://ik.imagekit.io/... (kosongkan jika memakai Cover/Screenshot)"
                 className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#0f2c38]">
-                URL Cover / Thumbnail (1:1)
-              </label>
-              <input
-                type="url"
-                value={coverUrl}
-                onChange={(e) => setCoverUrl(e.target.value)}
-                placeholder="https://..."
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
-              />
-            </div>
-          </div>
-
-          {(iconUrl || coverUrl) && (
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/70 border border-white">
-              <div className="w-14 h-14 aspect-square rounded-2xl overflow-hidden bg-white border border-white shadow-sm flex-shrink-0">
-                <img
-                  src={iconUrl || coverUrl}
-                  alt="Preview icon 1:1"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <label className="block text-xs font-semibold text-[#0f2c38]">
+                  URL Icon Aplikasi (Rasio 1:1)
+                </label>
+                <input
+                  type="url"
+                  value={iconUrl}
+                  onChange={(e) => {
+                    setIconUrl(e.target.value);
+                    setIconPreviewErr(false);
+                  }}
+                  placeholder="https://..."
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
                 />
               </div>
-              <div className="text-[11px] text-[#355968]">
-                <strong className="text-[#0f2c38] block">Pratinjau Icon (1:1)</strong>
-                <span>Semua kartu game ditampilkan dalam format kotak 1:1 agar konsisten di mobile dan desktop.</span>
+
+              <div className="space-y-1">
+                <label className="block text-xs font-semibold text-[#0f2c38]">
+                  URL Cover / Banner Alternatif
+                </label>
+                <input
+                  type="url"
+                  value={coverUrl}
+                  onChange={(e) => {
+                    setCoverUrl(e.target.value);
+                    setBannerPreviewErr(false);
+                    setIconPreviewErr(false);
+                  }}
+                  placeholder="https://..."
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-white/80 border border-white/90 focus:border-[#0d9488] text-[#0f2c38] text-xs outline-none shadow-[inset_0_2px_4px_rgba(15,44,56,0.05)]"
+                />
               </div>
             </div>
-          )}
+
+            {(sanitizeMediaUrl(bannerUrl) || sanitizeMediaUrl(coverUrl) || sanitizeMediaUrl(iconUrl)) && (
+              <div className="p-3.5 rounded-2xl bg-white/75 border border-[#D3DDE3] space-y-3">
+                {(sanitizeMediaUrl(bannerUrl) || sanitizeMediaUrl(coverUrl)) && !bannerPreviewErr && (
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold text-[#0f2c38] block">
+                      Pratinjau Banner (16:9)
+                    </span>
+                    <div className="aspect-video w-full rounded-xl overflow-hidden bg-[#E6ECEF] border border-[#D3DDE3]">
+                      <img
+                        src={sanitizeMediaUrl(bannerUrl) || sanitizeMediaUrl(coverUrl)}
+                        alt="Preview banner 16:9"
+                        referrerPolicy="no-referrer"
+                        onError={() => setBannerPreviewErr(true)}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {(sanitizeMediaUrl(iconUrl) || sanitizeMediaUrl(coverUrl)) && !iconPreviewErr && (
+                  <div className="flex items-center gap-3">
+                    <div className="w-14 h-14 aspect-square rounded-2xl overflow-hidden bg-white border border-[#D3DDE3] shadow-sm flex-shrink-0">
+                      <img
+                        src={sanitizeMediaUrl(iconUrl) || sanitizeMediaUrl(coverUrl)}
+                        alt="Preview icon 1:1"
+                        referrerPolicy="no-referrer"
+                        onError={() => setIconPreviewErr(true)}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="text-[11px] text-[#355968]">
+                      <strong className="text-[#0f2c38] block">Pratinjau Icon (1:1)</strong>
+                      <span>Tidak ada foto bawaan otomatis — hanya gambar yang Anda masukkan yang akan ditampilkan.</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
           <div className="space-y-1">
             <label className="block text-xs font-semibold text-[#0f2c38]">

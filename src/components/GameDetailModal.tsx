@@ -14,6 +14,7 @@ import {
   ExternalLink,
   Server,
   History,
+  Layers,
 } from 'lucide-react';
 import { Game } from '../types/game';
 import { GameCard } from './GameCard';
@@ -21,6 +22,7 @@ import { safeOpenExternalUrl } from '../utils/urlValidation';
 import { incrementDownloadCounter } from '../lib/supabaseService';
 import { useScrollLock } from '../utils/useScrollLock';
 import { useSwipeToClose } from '../utils/useSwipeToClose';
+import { sanitizeMediaUrl } from '../utils/mediaSanitizer';
 
 interface GameDetailModalProps {
   game: Game | null;
@@ -48,6 +50,8 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
   const [activeTab, setActiveTab] = useState<'about' | 'guide' | 'changelog' | 'security'>('about');
   const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [bannerFailed, setBannerFailed] = useState(false);
+  const [coverFailed, setCoverFailed] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useScrollLock(Boolean(game));
@@ -62,9 +66,15 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
     }
     setActiveTab('about');
     setSelectedScreenshot(null);
+    setBannerFailed(false);
+    setCoverFailed(false);
   }, [game?.id]);
 
   if (!game) return null;
+
+  const cleanBannerUrl = sanitizeMediaUrl(game.bannerUrl);
+  const cleanCoverUrl = sanitizeMediaUrl(game.coverUrl);
+  const heroImageUrl = !bannerFailed ? cleanBannerUrl : '';
 
   const relatedGames = allGames
     .filter((g) => g.id !== game.id && (g.category === game.category || g.status === game.status))
@@ -177,28 +187,38 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
           ref={scrollContainerRef}
           className="overflow-y-auto custom-scrollbar flex-grow overscroll-y-contain touch-pan-y"
         >
-          {/* Hero Banner Section (16:9 Aspect Ratio) */}
-          <div className="relative aspect-video w-full bg-[#E3F2F0] border-b border-[#D3DDE3] overflow-hidden">
-            <img
-              src={game.bannerUrl || game.coverUrl}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-[#10242E]/10 pointer-events-none" />
-          </div>
+          {/* Hero Banner Section (16:9 Aspect Ratio, only rendered when real banner exists) */}
+          {heroImageUrl && (
+            <div className="relative aspect-video w-full bg-[#E6ECEF] border-b border-[#D3DDE3] overflow-hidden">
+              <img
+                src={heroImageUrl}
+                alt={`${game.title} banner`}
+                referrerPolicy="no-referrer"
+                onError={() => setBannerFailed(true)}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[#10242E]/10 pointer-events-none" />
+            </div>
+          )}
 
           {/* Main Info Header */}
-          <div className="px-4 sm:px-6 pt-3 sm:pt-3.5 relative z-20 pb-4 border-b border-[#10242E]/10">
+          <div className={`px-4 sm:px-6 relative z-20 pb-4 border-b border-[#10242E]/10 ${heroImageUrl ? 'pt-3 sm:pt-3.5' : 'pt-5 sm:pt-6'}`}>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center">
               {/* Cover Art (1:1 Icon Aspect Overlapping Banner Seam Cleanly) */}
-              <div className="w-16 sm:w-22 aspect-square -mt-11 sm:-mt-14 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white bg-white shadow-[0_14px_28px_-8px_rgba(16,36,46,0.28)] relative ring-1 ring-black/5">
-                <img
-                  src={game.coverUrl}
-                  alt={game.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
+              <div className={`w-16 sm:w-22 aspect-square flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white bg-[#E3F2F0] shadow-[0_14px_28px_-8px_rgba(16,36,46,0.28)] relative ring-1 ring-black/5 ${heroImageUrl ? '-mt-11 sm:-mt-14' : ''}`}>
+                {cleanCoverUrl && !coverFailed ? (
+                  <img
+                    src={cleanCoverUrl}
+                    alt={game.title}
+                    referrerPolicy="no-referrer"
+                    onError={() => setCoverFailed(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[#0D9488]">
+                    <Layers className="w-7 h-7" />
+                  </div>
+                )}
               </div>
 
               {/* Title & Clean Unboxed Metadata */}

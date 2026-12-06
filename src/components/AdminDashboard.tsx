@@ -59,6 +59,7 @@ import {
   PREMIUM_GAMES_SQL_MIGRATION,
 } from '../lib/supabaseService';
 import { uploadToSupabaseStorage } from '../lib/storageService';
+import { isLegacySamplePremiumGame, resolvePremiumIconUrl } from '../utils/mediaSanitizer';
 
 interface AdminDashboardProps {
   adminToken: string;
@@ -177,11 +178,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         // Ignore localStorage parse error
       }
 
-      const mergedPrem = mergePremiumGameLists(loadedPrem, cachedPrem);
+      const mergedPrem = mergePremiumGameLists(loadedPrem, cachedPrem).filter(
+        (g) => !isLegacySamplePremiumGame(g)
+      );
       if (mergedPrem.length > 0) {
-        setPremiumGames(mergedPrem);
+        setPremiumGames((prev) =>
+          mergePremiumGameLists(prev, mergedPrem).filter((g) => !isLegacySamplePremiumGame(g))
+        );
         try {
           localStorage.setItem(PREMIUM_CACHE_KEY, JSON.stringify(mergedPrem));
+        } catch {
+          // Ignore quota error
+        }
+      } else {
+        setPremiumGames((prev) => prev.filter((g) => !isLegacySamplePremiumGame(g)));
+        try {
+          localStorage.removeItem(PREMIUM_CACHE_KEY);
         } catch {
           // Ignore quota error
         }
@@ -226,7 +238,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
     const unsubPrem = subscribeToPremiumGames((livePrem) => {
       if (Array.isArray(livePrem) && livePrem.length > 0) {
-        setPremiumGames((prev) => mergePremiumGameLists(livePrem, prev));
+        setPremiumGames((prev) =>
+          mergePremiumGameLists(livePrem, prev).filter((g) => !isLegacySamplePremiumGame(g))
+        );
       }
     });
 
@@ -1454,13 +1468,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <tr key={game.id} className="hover:bg-white/40 transition-colors">
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-white/80 border border-white flex-shrink-0">
-                              <img
-                                src={game.iconUrl || game.coverUrl}
-                                alt={game.title}
-                                referrerPolicy="no-referrer"
-                                className="w-full h-full object-cover"
-                              />
+                            <div className="w-11 h-11 aspect-square rounded-xl overflow-hidden bg-[#E3F2F0] border border-white flex-shrink-0 flex items-center justify-center">
+                              {resolvePremiumIconUrl(game) ? (
+                                <img
+                                  src={resolvePremiumIconUrl(game)}
+                                  alt={game.title}
+                                  referrerPolicy="no-referrer"
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <Crown className="w-5 h-5 text-[#0d9488]" />
+                              )}
                             </div>
                             <div>
                               <span className="font-bold text-[#0f2c38] block">{game.title}</span>

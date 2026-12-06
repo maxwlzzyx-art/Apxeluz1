@@ -1,5 +1,10 @@
 import { supabase } from './supabase';
 import { Item, Category, WebsiteSettings, ItemVersion } from '../types/admin';
+import {
+  sanitizeMediaUrl,
+  sanitizeMediaList,
+  isLegacySamplePremiumGame,
+} from '../utils/mediaSanitizer';
 
 export type Unsubscribe = () => void;
 
@@ -27,10 +32,10 @@ export function appRowToItem(row: any): Item {
     fileSizeValue: row.file_size_value || 100,
     fileSizeUnit: (row.file_size_unit as 'MB' | 'GB') || 'MB',
     formattedFileSize: fileSizeStr,
-    iconUrl: row.icon_url || '',
-    coverUrl: row.cover_url || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
-    bannerUrl: row.banner_url || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
-    screenshots: Array.isArray(row.screenshots) ? row.screenshots : [],
+    iconUrl: sanitizeMediaUrl(row.icon_url),
+    coverUrl: sanitizeMediaUrl(row.cover_url),
+    bannerUrl: sanitizeMediaUrl(row.banner_url),
+    screenshots: sanitizeMediaList(row.screenshots),
     downloadLinks: Array.isArray(row.download_links) ? row.download_links : [],
     rating: typeof row.rating === 'number' ? row.rating : 5.0,
     ratingCount: typeof row.rating_count === 'number' ? row.rating_count : 1,
@@ -93,10 +98,10 @@ export function itemToAppRow(item: Item, userId?: string) {
     platform: item.platform || 'Android',
     developer: item.developer,
     porter: item.porter || '',
-    icon_url: item.iconUrl || '',
-    cover_url: item.coverUrl,
-    banner_url: item.bannerUrl,
-    screenshots: item.screenshots || [],
+    icon_url: sanitizeMediaUrl(item.iconUrl),
+    cover_url: sanitizeMediaUrl(item.coverUrl),
+    banner_url: sanitizeMediaUrl(item.bannerUrl),
+    screenshots: sanitizeMediaList(item.screenshots),
     latest_version: item.version,
     file_size: item.formattedFileSize,
     file_size_value: typeof item.fileSizeValue === 'number' ? item.fileSizeValue : parseFloat(String(item.fileSizeValue)) || 100,
@@ -608,10 +613,10 @@ export function premiumRowToGame(row: any): PremiumGame {
     originalPrice: rawOriginal ? Number(rawOriginal) : undefined,
     shortDescription: row.short_description ?? row.shortDescription ?? '',
     description: row.description ?? '',
-    iconUrl: row.icon_url ?? row.iconUrl ?? '',
-    coverUrl: row.cover_url ?? row.coverUrl ?? '',
-    bannerUrl: row.banner_url ?? row.bannerUrl ?? '',
-    screenshots: Array.isArray(row.screenshots) ? row.screenshots : [],
+    iconUrl: sanitizeMediaUrl(row.icon_url ?? row.iconUrl),
+    coverUrl: sanitizeMediaUrl(row.cover_url ?? row.coverUrl),
+    bannerUrl: sanitizeMediaUrl(row.banner_url ?? row.bannerUrl),
+    screenshots: sanitizeMediaList(row.screenshots),
     downloadUrl: row.download_url ?? row.downloadUrl ?? paymentPlans[0]?.paymentUrl ?? '',
     paymentPlans,
     version: row.version || 'v1.0.0',
@@ -632,7 +637,9 @@ function readCachedPremiumGames(): PremiumGame[] {
     const raw = localStorage.getItem(PREMIUM_CACHE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.map(premiumRowToGame) : [];
+    return Array.isArray(parsed)
+      ? parsed.map(premiumRowToGame).filter((g) => !isLegacySamplePremiumGame(g))
+      : [];
   } catch {
     return [];
   }
@@ -657,7 +664,7 @@ export function subscribeToPremiumGames(
 
       if (!error && Array.isArray(data) && data.length > 0) {
         if (isSubscribed) {
-          const mapped = data.map(premiumRowToGame);
+          const mapped = data.map(premiumRowToGame).filter((g) => !isLegacySamplePremiumGame(g));
           onUpdate(mergePremiumGameLists(mapped, readCachedPremiumGames()));
         }
         return;
@@ -668,7 +675,10 @@ export function subscribeToPremiumGames(
         if (apiRes.ok) {
           const apiData = await apiRes.json();
           if (Array.isArray(apiData) && isSubscribed) {
-            onUpdate(mergePremiumGameLists(apiData.map(premiumRowToGame), readCachedPremiumGames()));
+            const mappedApi = apiData
+              .map(premiumRowToGame)
+              .filter((g) => !isLegacySamplePremiumGame(g));
+            onUpdate(mergePremiumGameLists(mappedApi, readCachedPremiumGames()));
             return;
           }
         }
@@ -755,14 +765,10 @@ export async function savePremiumGameToSupabase(
     original_price: game.originalPrice || null,
     short_description: game.shortDescription || '',
     description: game.description || '',
-    icon_url: game.iconUrl || '',
-    cover_url:
-      game.coverUrl ||
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-    banner_url:
-      game.bannerUrl ||
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
-    screenshots: game.screenshots || [],
+    icon_url: sanitizeMediaUrl(game.iconUrl),
+    cover_url: sanitizeMediaUrl(game.coverUrl),
+    banner_url: sanitizeMediaUrl(game.bannerUrl),
+    screenshots: sanitizeMediaList(game.screenshots),
     download_url: game.downloadUrl || normalizedPlans[0]?.paymentUrl || '',
     version: game.version || 'v1.0.0',
     file_size: game.fileSize || '500 MB',

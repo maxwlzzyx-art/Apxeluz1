@@ -77,21 +77,11 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
     initialItem?.downloadLinks?.slice(1) || []
   );
 
-  // Images
+  // Images (no stock/AI default placeholders)
   const [iconUrl, setIconUrl] = useState(initialItem?.iconUrl || '');
-  const [coverUrl, setCoverUrl] = useState(
-    initialItem?.coverUrl ||
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80'
-  );
-  const [bannerUrl, setBannerUrl] = useState(
-    initialItem?.bannerUrl ||
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80'
-  );
-  const [screenshots, setScreenshots] = useState<string[]>(
-    initialItem?.screenshots || [
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-    ]
-  );
+  const [coverUrl, setCoverUrl] = useState(initialItem?.coverUrl || '');
+  const [bannerUrl, setBannerUrl] = useState(initialItem?.bannerUrl || '');
+  const [screenshots, setScreenshots] = useState<string[]>(initialItem?.screenshots || []);
   const [newScreenshotUrl, setNewScreenshotUrl] = useState('');
 
   // Supabase Storage upload progress tracking

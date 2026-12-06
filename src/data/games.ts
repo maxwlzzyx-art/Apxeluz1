@@ -19,8 +19,8 @@ export const REGISTERED_MODS: Record<string, Game> = {
     status: 'Unofficial',
     category: 'Simulation',
     tags: ['SMAPI', 'Expanded', 'Farm Mod', 'Content Patcher'],
-    coverUrl: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
-    bannerUrl: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80',
+    coverUrl: '',
+    bannerUrl: '',
     rating: 4.9,
     ratingCount: 3200,
     downloads: '185K',
@@ -47,10 +47,7 @@ export const REGISTERED_MODS: Record<string, Game> = {
       'Fully compatible with Android touch and physical gamepads',
       'Custom questlines and farm layouts'
     ],
-    screenshots: [
-      'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'
-    ],
+    screenshots: [],
     changelog: [
       {
         version: 'v1.14.24',
@@ -75,8 +72,8 @@ export const REGISTERED_MODS: Record<string, Game> = {
     status: 'Unofficial',
     category: 'Action',
     tags: ['Custom Skin', '60FPS Unlock', 'Touch Remap', 'Hallownest'],
-    coverUrl: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-    bannerUrl: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+    coverUrl: '',
+    bannerUrl: '',
     rating: 4.9,
     ratingCount: 5400,
     downloads: '320K',
@@ -102,10 +99,7 @@ export const REGISTERED_MODS: Record<string, Game> = {
       'Custom Knight sprite packs (Hornet, Pure Vessel, Void)',
       'Godhome boss rush quick selector'
     ],
-    screenshots: [
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80'
-    ],
+    screenshots: [],
     changelog: [
       {
         version: 'v1.4.3-mod',
@@ -129,8 +123,8 @@ export const REGISTERED_MODS: Record<string, Game> = {
     status: 'Unofficial',
     category: 'Adventure',
     tags: ['Shaders', 'Vulkan', 'PBR Textures', 'Bedrock'],
-    coverUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
-    bannerUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80',
+    coverUrl: '',
+    bannerUrl: '',
     rating: 4.8,
     ratingCount: 7800,
     downloads: '540K',
@@ -157,9 +151,7 @@ export const REGISTERED_MODS: Record<string, Game> = {
       'Physically-based metallic and roughness textures',
       'Optimized presets for Snapdragon 7 and 8 series'
     ],
-    screenshots: [
-      'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80'
-    ],
+    screenshots: [],
     changelog: [
       {
         version: 'v1.20.80',

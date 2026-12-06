@@ -1,5 +1,6 @@
 import { PremiumGame } from '../types/premium';
 import { normalizePremiumGameRecord } from './premiumPlans';
+import { isLegacySamplePremiumGame } from './mediaSanitizer';
 
 export const PREMIUM_CACHE_KEY = 'apxeluz_cached_premium_games';
 
@@ -67,7 +68,13 @@ export function mergePremiumGameLists(
 
 export function filterPublicPremiumGames(list: PremiumGame[]): PremiumGame[] {
   return list
-    .filter((game) => game && game.isActive !== false && game.visibility !== 'draft')
+    .filter(
+      (game) =>
+        game &&
+        !isLegacySamplePremiumGame(game) &&
+        game.isActive !== false &&
+        game.visibility !== 'draft'
+    )
     .map((game) => normalizePremiumGameRecord(game));
 }
 
