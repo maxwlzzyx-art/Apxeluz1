@@ -115,7 +115,7 @@ test('getStartingPrice and normalizePremiumGameRecord compute lowest plan price'
 test('QRIS asset path and Telegram proof URL point to local QRIS and t.me/axeluf', () => {
   assert.equal(
     PREMIUM_QRIS_IMAGE_PATH,
-    '/assets/aistudio/file_0000000050d48211b594b3905736ea67_c4916ba4.png'
+    '/assets/aistudio/1797424877109_489f129c.png'
   );
   assert.equal(PREMIUM_TELEGRAM_URL, 'https://t.me/axeluf');
 

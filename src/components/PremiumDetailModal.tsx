@@ -895,12 +895,12 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                     </span>
                   </div>
 
-                  {/* Framed QRIS Image (1:1 XELUZA QR Card) */}
+                  {/* Framed QRIS Image (GoPay Merchant XELUZA, GAMING) */}
                   <button
                     type="button"
                     onClick={() => setLightboxTarget('qris')}
                     aria-label="Perbesar foto QRIS pembayaran"
-                    className="group relative block w-full max-w-[300px] mx-auto rounded-2xl overflow-hidden bg-[#0B0D10] p-1 border border-[#CFDCE3] dark:border-[#2A4256] shadow-[0_12px_28px_-12px_rgba(12,33,44,0.34)] cursor-zoom-in"
+                    className="group relative block w-full max-w-[300px] mx-auto rounded-2xl overflow-hidden bg-white p-1.5 border border-[#CFDCE3] shadow-[0_12px_28px_-12px_rgba(12,33,44,0.28)] cursor-zoom-in"
                   >
                     <img
                       src={PREMIUM_QRIS_IMAGE_PATH}
@@ -925,7 +925,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                     </button>
                     <a
                       href={PREMIUM_QRIS_IMAGE_PATH}
-                      download="QRIS-XELUZA.png"
+                      download="QRIS-XELUZA-GAMING.png"
                       className="min-h-[40px] px-3 py-2 rounded-xl liquid-glass-button-secondary text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] flex items-center justify-center gap-1.5"
                     >
                       <Download className="w-3.5 h-3.5 text-[#1D6FA5] dark:text-[#38BDF8]" />
@@ -1057,7 +1057,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
 
             <div className="relative w-full flex items-center justify-center">
               {lightboxTarget === 'qris' ? (
-                <div className="bg-[#0B0D10] p-1.5 rounded-2xl shadow-2xl border border-white/20">
+                <div className="bg-white p-2 rounded-2xl shadow-2xl border border-white/40">
                   <img
                     src={PREMIUM_QRIS_IMAGE_PATH}
                     alt={`QRIS ${PREMIUM_QRIS_MERCHANT_NAME}`}

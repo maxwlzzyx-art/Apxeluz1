@@ -2,9 +2,9 @@ import { PremiumGame, PremiumPaymentPlan } from '../types/premium';
 import { isValidHttpUrl } from './urlValidation';
 
 export const PREMIUM_QRIS_IMAGE_PATH =
-  '/assets/aistudio/file_0000000050d48211b594b3905736ea67_c4916ba4.png';
-export const PREMIUM_QRIS_MERCHANT_NAME = 'XELUZA';
-export const PREMIUM_QRIS_NMID = '';
+  '/assets/aistudio/1797424877109_489f129c.png';
+export const PREMIUM_QRIS_MERCHANT_NAME = 'XELUZA, GAMING';
+export const PREMIUM_QRIS_NMID = 'ID1026591211697';
 export const PREMIUM_TELEGRAM_USERNAME = 'axeluf';
 export const PREMIUM_TELEGRAM_URL = 'https://t.me/axeluf';
 
