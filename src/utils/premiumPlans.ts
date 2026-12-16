@@ -2,9 +2,9 @@ import { PremiumGame, PremiumPaymentPlan } from '../types/premium';
 import { isValidHttpUrl } from './urlValidation';
 
 export const PREMIUM_QRIS_IMAGE_PATH =
-  '/assets/aistudio/file_00000000af04820b892ed549b61ae6a5_396766ad.png';
-export const PREMIUM_QRIS_MERCHANT_NAME = 'ALKHA LIFI, PULSA & INTERNET';
-export const PREMIUM_QRIS_NMID = 'ID1026591211697';
+  '/assets/aistudio/file_0000000050d48211b594b3905736ea67_c4916ba4.png';
+export const PREMIUM_QRIS_MERCHANT_NAME = 'XELUZA';
+export const PREMIUM_QRIS_NMID = '';
 export const PREMIUM_TELEGRAM_USERNAME = 'axeluf';
 export const PREMIUM_TELEGRAM_URL = 'https://t.me/axeluf';
 
