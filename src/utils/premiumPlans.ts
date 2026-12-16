@@ -1,6 +1,13 @@
 import { PremiumGame, PremiumPaymentPlan } from '../types/premium';
 import { isValidHttpUrl } from './urlValidation';
 
+export const PREMIUM_QRIS_IMAGE_PATH =
+  '/assets/aistudio/file_00000000af04820b892ed549b61ae6a5_396766ad.png';
+export const PREMIUM_QRIS_MERCHANT_NAME = 'ALKHA LIFI, PULSA & INTERNET';
+export const PREMIUM_QRIS_NMID = 'ID1026591211697';
+export const PREMIUM_TELEGRAM_USERNAME = 'axeluf';
+export const PREMIUM_TELEGRAM_URL = 'https://t.me/axeluf';
+
 export const DEFAULT_PLAN_PRESETS: Array<{
   id: string;
   label: string;
@@ -20,6 +27,26 @@ export function formatRupiah(amount: number): string {
   }).format(safe);
 }
 
+export function buildTelegramProofMessage(
+  gameTitle: string,
+  planLabel: string,
+  price: number
+): string {
+  const title = (gameTitle || 'Game Premium').trim();
+  const plan = (planLabel || 'Paket Premium').trim();
+  const formattedPrice = formatRupiah(price).replace(/\s+/g, ' ');
+  return `Halo @${PREMIUM_TELEGRAM_USERNAME}, saya sudah bayar QRIS untuk game "${title}" (${plan}) sebesar ${formattedPrice}. Ini bukti pembayarannya:`;
+}
+
+export function buildTelegramProofUrl(
+  gameTitle: string,
+  planLabel: string,
+  price: number
+): string {
+  const message = buildTelegramProofMessage(gameTitle, planLabel, price);
+  return `${PREMIUM_TELEGRAM_URL}?text=${encodeURIComponent(message)}`;
+}
+
 export function formatPlanDuration(plan: Pick<PremiumPaymentPlan, 'label' | 'durationDays'>): string {
   const trimmed = (plan.label || '').trim();
   if (trimmed) return trimmed;
@@ -36,7 +63,7 @@ export function buildDefaultPlansForGame(
   const validFallbackUrl =
     fallbackUrl && isValidHttpUrl(fallbackUrl)
       ? fallbackUrl.trim()
-      : 'https://apxeluz.my.id/premium-checkout';
+      : PREMIUM_TELEGRAM_URL;
 
   const thirtyDayPrice =
     typeof fallbackPrice === 'number' && Number.isFinite(fallbackPrice) && fallbackPrice > 0

@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_PLAN_PRESETS,
+  PREMIUM_QRIS_IMAGE_PATH,
+  PREMIUM_TELEGRAM_URL,
   buildDefaultPlansForGame,
+  buildTelegramProofMessage,
+  buildTelegramProofUrl,
   formatPlanDuration,
   formatRupiah,
   getStartingPrice,
@@ -105,4 +109,22 @@ test('getStartingPrice and normalizePremiumGameRecord compute lowest plan price'
   const legacyBuilt = buildDefaultPlansForGame(undefined, undefined);
   assert.equal(legacyBuilt[0].price, 20000);
   assert.equal(legacyBuilt[1].price, 30000);
+  assert.equal(legacyBuilt[0].paymentUrl, PREMIUM_TELEGRAM_URL);
+});
+
+test('QRIS asset path and Telegram proof URL point to local QRIS and t.me/axeluf', () => {
+  assert.equal(
+    PREMIUM_QRIS_IMAGE_PATH,
+    '/assets/aistudio/file_00000000af04820b892ed549b61ae6a5_396766ad.png'
+  );
+  assert.equal(PREMIUM_TELEGRAM_URL, 'https://t.me/axeluf');
+
+  const msg = buildTelegramProofMessage('GTA SA HD', 'Lifetime', 30000);
+  assert.ok(msg.includes('GTA SA HD'));
+  assert.ok(msg.includes('Lifetime'));
+  assert.ok(msg.includes('30.000'));
+
+  const url = buildTelegramProofUrl('GTA SA HD', 'Lifetime', 30000);
+  assert.ok(url.startsWith('https://t.me/axeluf?text='));
+  assert.ok(decodeURIComponent(url).includes('GTA SA HD'));
 });

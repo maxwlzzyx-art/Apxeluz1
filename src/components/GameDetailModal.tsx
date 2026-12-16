@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Download,
@@ -182,7 +183,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
     setTimeout(() => setCopiedHash(false), 2000);
   };
 
-  return (
+  const modalContent = (
     <>
       <div
         className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2.5 sm:p-6 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md overscroll-none backdrop-entrance"
@@ -889,4 +890,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
       )}
     </>
   );
+
+  if (typeof document === 'undefined') return modalContent;
+  return createPortal(modalContent, document.body);
 };

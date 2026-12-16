@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Search,
   Link2,
+  QrCode,
   Check,
   X,
 } from 'lucide-react';
@@ -256,7 +257,7 @@ export const PremiumGamesView: React.FC<PremiumGamesViewProps> = ({
             <p className="text-xs sm:text-[15px] text-[#365261] dark:text-[#A9C0CD] leading-relaxed max-w-xl">
               Pilih durasi fleksibel (<strong className="text-[#0C212C] dark:text-[#ECF4F8]">Harian</strong>,{' '}
               <strong className="text-[#0C212C] dark:text-[#ECF4F8]">30 Hari</strong>, atau{' '}
-              <strong className="text-[#0C212C] dark:text-[#ECF4F8]">Lifetime</strong>). Link pembayaran resmi sudah termasuk tautan download langsung.
+              <strong className="text-[#0C212C] dark:text-[#ECF4F8]">Lifetime</strong>). Bayar via <strong className="text-[#0C212C] dark:text-[#ECF4F8]">QRIS</strong> sesuai harga dan kirim bukti ke Telegram <strong className="font-mono text-[#0C212C] dark:text-[#ECF4F8]">t.me/axeluf</strong>.
             </p>
           </div>
 
@@ -311,8 +312,8 @@ export const PremiumGamesView: React.FC<PremiumGamesViewProps> = ({
             <span>Durasi Fleksibel &amp; Lifetime</span>
           </div>
           <div className="flex items-center gap-2">
-            <Link2 className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24] flex-shrink-0" />
-            <span>Link Bayar Sudah Include Download</span>
+            <QrCode className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24] flex-shrink-0" />
+            <span>QRIS · Kirim Bukti ke t.me/axeluf</span>
           </div>
         </div>
       </section>

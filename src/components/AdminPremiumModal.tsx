@@ -13,6 +13,7 @@ import {
 import { PremiumGame, PremiumPaymentPlan } from '../types/premium';
 import { slugify } from '../utils/adminValidation';
 import {
+  PREMIUM_TELEGRAM_URL,
   buildDefaultPlansForGame,
   normalizePaymentPlans,
   validatePaymentPlans,
@@ -56,7 +57,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
   const [isActive, setIsActive] = useState(true);
   const [visibility, setVisibility] = useState<'published' | 'draft'>('published');
   const [paymentPlans, setPaymentPlans] = useState<PremiumPaymentPlan[]>(() =>
-    buildDefaultPlansForGame(20000, 'https://apxeluz.my.id/premium-checkout')
+    buildDefaultPlansForGame(20000, PREMIUM_TELEGRAM_URL)
   );
 
   const [saving, setSaving] = useState(false);
@@ -102,7 +103,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
       setDeveloper('');
       setIsActive(true);
       setVisibility('published');
-      setPaymentPlans(buildDefaultPlansForGame(20000, 'https://apxeluz.my.id/premium-checkout'));
+      setPaymentPlans(buildDefaultPlansForGame(20000, PREMIUM_TELEGRAM_URL));
     }
     setIconPreviewErr(false);
     setBannerPreviewErr(false);
@@ -160,7 +161,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
         label: '7 Hari',
         durationDays: 7,
         price: 10000,
-        paymentUrl: prev[0]?.paymentUrl || 'https://apxeluz.my.id/premium-checkout',
+        paymentUrl: prev[0]?.paymentUrl || PREMIUM_TELEGRAM_URL,
       },
     ]);
   };
@@ -176,13 +177,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
       return;
     }
 
-    const planCheck = validatePaymentPlans(paymentPlans);
-    if (!planCheck.valid) {
-      setError(planCheck.error || 'Periksa kembali daftar paket durasi & link pembayaran.');
-      return;
-    }
-
-    const sanitizedPlans: PremiumPaymentPlan[] = paymentPlans.map((p, idx) => ({
+    const preparedPlans: PremiumPaymentPlan[] = paymentPlans.map((p, idx) => ({
       id: p.id?.trim() || `plan-${idx + 1}`,
       label: p.label.trim(),
       durationDays:
@@ -190,8 +185,16 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
           ? null
           : Math.max(1, Math.round(Number(p.durationDays))),
       price: Math.max(0, Number(p.price)),
-      paymentUrl: p.paymentUrl.trim(),
+      paymentUrl: p.paymentUrl?.trim() || PREMIUM_TELEGRAM_URL,
     }));
+
+    const planCheck = validatePaymentPlans(preparedPlans);
+    if (!planCheck.valid) {
+      setError(planCheck.error || 'Periksa kembali daftar paket durasi & nominal harga.');
+      return;
+    }
+
+    const sanitizedPlans = preparedPlans;
 
     const startingPrice = getStartingPrice({ price: 0, paymentPlans: sanitizedPlans });
 
@@ -285,7 +288,7 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                 {initialGame ? 'Edit Game Premium' : 'Tambah Game Premium Baru'}
               </h2>
               <p className="text-xs text-[#365261] dark:text-[#A9C0CD]">
-                Atur paket durasi (30 Hari / Lifetime), harga Rupiah, serta link pembayaran yang sudah mencakup akses download.
+                Atur paket durasi (30 Hari / Lifetime) &amp; harga Rupiah. Pembeli akan membayar via QRIS sesuai harga dan mengirim bukti ke t.me/axeluf.
               </p>
             </div>
           </div>
@@ -334,10 +337,10 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
               <div>
                 <h3 className="text-xs sm:text-sm font-extrabold text-[#0C212C] dark:text-[#ECF4F8] flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
-                  <span>Paket Durasi &amp; Link Pembayaran *</span>
+                  <span>Paket Durasi &amp; Harga QRIS *</span>
                 </h3>
                 <p className="text-[11px] text-[#526C7B] dark:text-[#9BB3C1] mt-0.5">
-                  Link bayar yang dimasukkan sudah mencakup link download otomatis setelah pembeli menekan Konfirmasi.
+                  Checkout otomatis menampilkan QRIS &amp; tombol konfirmasi Telegram (t.me/axeluf) sesuai harga paket.
                 </p>
               </div>
               <button
@@ -450,14 +453,13 @@ export const AdminPremiumModal: React.FC<AdminPremiumModalProps> = ({
                     <div className="space-y-1">
                       <label className="block text-[11px] font-semibold text-[#365261] dark:text-[#A9C0CD] flex items-center gap-1">
                         <Link2 className="w-3.5 h-3.5 text-[#1D6FA5] dark:text-[#38BDF8]" />
-                        <span>Link Pembayaran Admin (Sudah Include Download) *</span>
+                        <span>Link Konfirmasi Telegram (Default: t.me/axeluf)</span>
                       </label>
                       <input
                         type="url"
                         value={plan.paymentUrl}
                         onChange={(e) => handlePlanChange(idx, { paymentUrl: e.target.value })}
-                        placeholder="https://saweria.co/... atau https://trakteer.id/... atau link checkout Anda"
-                        required
+                        placeholder={PREMIUM_TELEGRAM_URL}
                         className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white dark:bg-[#111F2C] border border-white dark:border-[#24394B] text-[#0C212C] dark:text-[#ECF4F8] font-mono text-xs outline-none focus:border-[#0D9488] dark:focus:border-[#2DD4BF]"
                       />
                     </div>

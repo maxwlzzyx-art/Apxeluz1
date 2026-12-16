@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Crown,
   X,
@@ -16,11 +17,23 @@ import {
   HardDrive,
   Tag,
   Layers,
-  Link2,
+  QrCode,
+  Download,
+  Send,
+  AlertCircle,
   Infinity as InfinityIcon,
 } from 'lucide-react';
 import { PremiumGame, PremiumPaymentPlan } from '../types/premium';
-import { formatRupiah, normalizePaymentPlans } from '../utils/premiumPlans';
+import {
+  PREMIUM_QRIS_IMAGE_PATH,
+  PREMIUM_QRIS_MERCHANT_NAME,
+  PREMIUM_QRIS_NMID,
+  PREMIUM_TELEGRAM_USERNAME,
+  PREMIUM_TELEGRAM_URL,
+  buildTelegramProofUrl,
+  formatRupiah,
+  normalizePaymentPlans,
+} from '../utils/premiumPlans';
 import { safeOpenExternalUrl } from '../utils/urlValidation';
 import { useSwipeToClose } from '../utils/useSwipeToClose';
 import {
@@ -63,10 +76,12 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [failedMediaUrls, setFailedMediaUrls] = useState<Set<string>>(() => new Set());
   const [iconFailed, setIconFailed] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxTarget, setLightboxTarget] = useState<'gallery' | 'qris' | null>(null);
   const [redirectTriggered, setRedirectTriggered] = useState(false);
+  const [copiedAmount, setCopiedAmount] = useState(false);
 
   const scrollBodyRef = useRef<HTMLDivElement>(null);
+  const lightboxOpen = lightboxTarget !== null;
   const swipe = useSwipeToClose(onClose, !lightboxOpen);
 
   useEffect(() => {
@@ -80,8 +95,9 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
     setActiveMediaIndex(0);
     setFailedMediaUrls(new Set());
     setIconFailed(false);
-    setLightboxOpen(false);
+    setLightboxTarget(null);
     setRedirectTriggered(false);
+    setCopiedAmount(false);
     if (scrollBodyRef.current) {
       scrollBodyRef.current.scrollTop = 0;
     }
@@ -144,23 +160,23 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (lightboxOpen) {
-          setLightboxOpen(false);
+        if (lightboxTarget) {
+          setLightboxTarget(null);
         } else if (step === 'confirm' && initialStep === 'detail') {
           setStep('detail');
           setRedirectTriggered(false);
         } else {
           onClose();
         }
-      } else if (e.key === 'ArrowLeft' && lightboxOpen) {
+      } else if (e.key === 'ArrowLeft' && lightboxTarget === 'gallery') {
         handlePrevSlide();
-      } else if (e.key === 'ArrowRight' && lightboxOpen) {
+      } else if (e.key === 'ArrowRight' && lightboxTarget === 'gallery') {
         handleNextSlide();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxOpen, step, initialStep, onClose, handlePrevSlide, handleNextSlide]);
+  }, [lightboxTarget, step, initialStep, onClose, handlePrevSlide, handleNextSlide]);
 
   const handleProceedConfirm = () => {
     if (!selectedPlan) return;
@@ -171,9 +187,39 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
     }
   };
 
-  const handleConfirmRedirect = () => {
+  const telegramProofUrl = useMemo(
+    () =>
+      selectedPlan
+        ? buildTelegramProofUrl(game.title, selectedPlan.label, selectedPlan.price)
+        : PREMIUM_TELEGRAM_URL,
+    [game.title, selectedPlan]
+  );
+
+  const handleCopyNominal = async () => {
     if (!selectedPlan) return;
-    const opened = safeOpenExternalUrl(selectedPlan.paymentUrl, '_blank');
+    const rawAmount = String(Math.round(selectedPlan.price));
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(rawAmount);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = rawAmount;
+        textArea.setAttribute('readonly', '');
+        textArea.className = 'fixed -left-[9999px] top-0 opacity-0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+    } catch {
+      // Ignore clipboard failures inside non-interactive frames
+    }
+    setCopiedAmount(true);
+    window.setTimeout(() => setCopiedAmount(false), 2000);
+  };
+
+  const handleOpenTelegramProof = () => {
+    const opened = safeOpenExternalUrl(telegramProofUrl, '_blank');
     if (opened) {
       setRedirectTriggered(true);
     }
@@ -190,7 +236,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
       ? Math.round(((game.originalPrice - selectedPlan.price) / game.originalPrice) * 100)
       : 0;
 
-  return (
+  const modalContent = (
     <>
       <div
         className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2.5 sm:p-6 bg-[#0C212C]/40 dark:bg-black/72 backdrop-blur-md overscroll-none backdrop-entrance"
@@ -202,8 +248,8 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
         <div
           onClick={(e) => e.stopPropagation()}
           className={`relative w-full ${
-            step === 'confirm' ? 'max-w-md' : 'max-w-2xl'
-          } max-h-[80dvh] sm:max-h-[82dvh] flex flex-col rounded-3xl liquid-glass overflow-hidden sheet-entrance transition-[max-width] duration-200 ${
+            step === 'confirm' ? 'max-w-lg' : 'max-w-2xl'
+          } max-h-[82dvh] sm:max-h-[85dvh] flex flex-col rounded-3xl liquid-glass overflow-hidden sheet-entrance transition-[max-width] duration-200 ${
             swipe.sheetMotionClass
           }`}
         >
@@ -298,7 +344,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                         }
                         referrerPolicy="no-referrer"
                         onError={() => handleMarkMediaFailed(activeMediaUrl)}
-                        onClick={() => setLightboxOpen(true)}
+                        onClick={() => setLightboxTarget('gallery')}
                         className="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 ease-out group-hover:scale-[1.015]"
                       />
 
@@ -306,7 +352,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
 
                       <button
                         type="button"
-                        onClick={() => setLightboxOpen(true)}
+                        onClick={() => setLightboxTarget('gallery')}
                         aria-label="Perbesar gambar"
                         title="Perbesar gambar"
                         className="absolute top-2.5 right-2.5 min-w-[38px] min-h-[38px] rounded-xl glass-keycap text-[#0C212C] dark:text-[#ECF4F8] hover:text-[#0D9488] dark:hover:text-[#2DD4BF] flex items-center justify-center cursor-pointer tactile-press"
@@ -479,13 +525,13 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                   </div>
 
                   <div className="p-2.5 sm:p-3 rounded-2xl recessed-well flex items-center gap-2.5">
-                    <Link2 className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF] shrink-0" />
+                    <QrCode className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF] shrink-0" />
                     <div className="min-w-0">
                       <div className="text-[11px] text-[#526C7B] dark:text-[#7B96A6] font-medium leading-none">
-                        Akses
+                        Pembayaran
                       </div>
                       <div className="font-bold text-[#0F766E] dark:text-[#5EEAD4] truncate mt-1">
-                        Link Langsung
+                        QRIS · Telegram
                       </div>
                     </div>
                   </div>
@@ -501,7 +547,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                       Pilih Paket Durasi
                     </h3>
                     <span className="text-xs text-[#526C7B] dark:text-[#7B96A6] font-medium">
-                      Sudah termasuk link download
+                      Bayar via QRIS · Kirim bukti ke Telegram
                     </span>
                   </div>
 
@@ -680,17 +726,17 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                         {
                           num: '01',
                           title: 'Pilih durasi akses',
-                          desc: 'Tentukan paket yang sesuai kebutuhan Anda (misalnya harian, 30 hari, atau Lifetime) pada daftar di atas.',
+                          desc: 'Tentukan paket durasi yang diinginkan (misalnya harian, 30 hari, atau Lifetime) pada daftar di atas lalu tekan Lanjut Bayar.',
                         },
                         {
                           num: '02',
-                          title: 'Lanjut ke tautan pembayaran resmi',
-                          desc: 'Tekan tombol Lanjut Bayar lalu konfirmasi. Anda akan diarahkan langsung ke halaman pembayaran resmi admin.',
+                          title: 'Scan QRIS & bayar sesuai harga',
+                          desc: 'Scan atau simpan foto QRIS di halaman pembayaran, lalu transfer sesuai nominal harga paket agar game dapat segera dikirim.',
                         },
                         {
                           num: '03',
-                          title: 'Akses file & download langsung',
-                          desc: 'Tautan pembayaran sudah mencakup link download game dan panduan aktivasi setelah transaksi selesai.',
+                          title: 'Kirim bukti ke Telegram t.me/axeluf',
+                          desc: 'Kirim screenshot bukti pembayaran yang berhasil ke Telegram t.me/axeluf untuk menerima file game & panduan instalasi.',
                         },
                       ].map((item) => (
                         <li
@@ -715,8 +761,9 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                 </div>
               </div>
             ) : (
-              /* Seamless In-Sheet Purchase Confirmation View */
-              <div className="p-5 sm:p-6 space-y-5">
+              /* Seamless In-Sheet QRIS Payment & Telegram Proof View */
+              <div className="p-4 sm:p-6 space-y-4">
+                {/* Item Header Lockup */}
                 <div className="flex items-center gap-3.5">
                   <div className="w-14 h-14 aspect-square rounded-2xl overflow-hidden bg-[#FEF3C7] dark:bg-[#2C210B] border-2 border-white dark:border-[#203445] ring-1 ring-[#0C212C]/8 dark:ring-white/10 shadow-sm shrink-0">
                     {hasWorkingIcon ? (
@@ -734,8 +781,9 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF]">
-                      Konfirmasi Pembelian
+                    <p className="text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF] flex items-center gap-1.5">
+                      <QrCode className="w-3.5 h-3.5 shrink-0" />
+                      <span>Pembayaran QRIS</span>
                     </p>
                     <h2
                       id="premium-detail-title"
@@ -744,14 +792,15 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                       {game.title}
                     </h2>
                     <p className="text-xs font-mono text-[#526C7B] dark:text-[#9BB3C1] tabular-nums">
-                      {game.version}
+                      {selectedPlan.label}
+                      {game.version ? ` · ${game.version}` : ''}
                       {hasValidFileSize ? ` · ${game.fileSize}` : ''}
                     </p>
                   </div>
                 </div>
 
-                {/* Order Summary Box */}
-                <div className="p-4 rounded-2xl bg-white/85 dark:bg-[#132230]/88 border border-[#CFDCE3] dark:border-[#24394B] space-y-3 text-xs">
+                {/* Exact Nominal Summary */}
+                <div className="p-4 rounded-2xl bg-white/85 dark:bg-[#132230]/88 border border-[#CFDCE3] dark:border-[#24394B] space-y-2.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#526C7B] dark:text-[#9BB3C1] font-medium">
                       Paket dipilih
@@ -762,10 +811,10 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#526C7B] dark:text-[#9BB3C1] font-medium">
-                      Pengiriman
+                      Kirim bukti ke
                     </span>
-                    <span className="font-semibold text-[#0F766E] dark:text-[#5EEAD4]">
-                      Termasuk link download
+                    <span className="font-mono font-bold text-[#1D6FA5] dark:text-[#38BDF8]">
+                      t.me/{PREMIUM_TELEGRAM_USERNAME}
                     </span>
                   </div>
                   {showOriginalStrike && game.originalPrice && (
@@ -778,31 +827,120 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                       </span>
                     </div>
                   )}
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#CFDCE3] dark:border-[#24394B]">
-                    <span className="text-[#0C212C] dark:text-[#ECF4F8] font-bold">
-                      Total bayar
-                    </span>
-                    <div className="text-right tabular-nums">
-                      <span className="text-xl font-extrabold font-mono text-[#0F766E] dark:text-[#2DD4BF]">
-                        {formatRupiah(selectedPlan.price)}
+
+                  <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-[#CFDCE3] dark:border-[#24394B]">
+                    <div>
+                      <span className="text-[#0C212C] dark:text-[#ECF4F8] font-bold block">
+                        Nominal Pembayaran
                       </span>
                       {discountPercent > 0 && (
-                        <span className="block text-[11px] font-bold text-[#7C4A03] dark:text-[#FCD34D]">
+                        <span className="text-[11px] font-bold text-[#7C4A03] dark:text-[#FCD34D]">
                           Hemat {discountPercent}%
                         </span>
                       )}
                     </div>
+                    <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                      <span className="text-xl font-extrabold font-mono text-[#0F766E] dark:text-[#2DD4BF]">
+                        {formatRupiah(selectedPlan.price)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleCopyNominal}
+                        aria-label="Salin nominal pembayaran"
+                        className={`min-h-[34px] px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1 cursor-pointer tactile-press ${
+                          copiedAmount
+                            ? 'bg-[#D6F2EE] dark:bg-[#0C3535] text-[#0F766E] dark:text-[#5EEAD4] border border-[#0D9488]/30 dark:border-[#2DD4BF]/35'
+                            : 'liquid-glass-subtle text-[#0C212C] dark:text-[#ECF4F8]'
+                        }`}
+                      >
+                        {copiedAmount ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>Tersalin</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3 text-[#0D9488] dark:text-[#2DD4BF]" />
+                            <span>Salin</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
+                {/* Strict Price-Match Reminder */}
+                <div className="p-3.5 rounded-2xl bg-[#FEF3C7] dark:bg-[#2C210B] border border-[#D97706]/25 dark:border-[#FBBF24]/30 text-[#7C4A03] dark:text-[#FCD34D] text-xs flex items-start gap-2.5 leading-relaxed">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706] dark:text-[#FBBF24]" />
+                  <span>
+                    <strong className="font-bold">Bayar sesuai harga ({formatRupiah(selectedPlan.price)})</strong>{' '}
+                    agar game dapat diproses &amp; dikirim. Setelah transfer berhasil, kirim bukti pembayaran ke Telegram{' '}
+                    <strong className="font-mono">t.me/{PREMIUM_TELEGRAM_USERNAME}</strong>.
+                  </span>
+                </div>
+
+                {/* Scannable QRIS Photo Card */}
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#132230]/90 border border-[#CFDCE3] dark:border-[#24394B] space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0">
+                      <div className="font-extrabold text-[#0C212C] dark:text-[#ECF4F8] truncate">
+                        {PREMIUM_QRIS_MERCHANT_NAME}
+                      </div>
+                      <div className="text-[11px] font-mono text-[#526C7B] dark:text-[#9BB3C1] tabular-nums">
+                        NMID: {PREMIUM_QRIS_NMID}
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-lg bg-[#D6F2EE] dark:bg-[#0C3535] text-[#0F766E] dark:text-[#5EEAD4] text-[10.5px] font-bold shrink-0">
+                      Semua E-Wallet &amp; Bank
+                    </span>
+                  </div>
+
+                  {/* Crisp White Frame for Reliable QR Scanning in Both Light & Dark Modes */}
+                  <button
+                    type="button"
+                    onClick={() => setLightboxTarget('qris')}
+                    aria-label="Perbesar foto QRIS pembayaran"
+                    className="group relative block w-full max-w-[300px] mx-auto rounded-2xl overflow-hidden bg-white p-1.5 border border-[#CFDCE3] shadow-[0_12px_28px_-12px_rgba(12,33,44,0.28)] cursor-zoom-in"
+                  >
+                    <img
+                      src={PREMIUM_QRIS_IMAGE_PATH}
+                      alt={`QRIS Pembayaran ${PREMIUM_QRIS_MERCHANT_NAME}`}
+                      className="w-full h-auto rounded-xl object-contain"
+                    />
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#0C212C]/82 text-white text-[11px] font-semibold flex items-center gap-1 backdrop-blur-sm">
+                      <Maximize2 className="w-3 h-3" />
+                      <span>Perbesar</span>
+                    </span>
+                  </button>
+
+                  {/* QR Utility Buttons */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxTarget('qris')}
+                      className="min-h-[40px] px-3 py-2 rounded-xl liquid-glass-button-secondary text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
+                      <span>Perbesar QRIS</span>
+                    </button>
+                    <a
+                      href={PREMIUM_QRIS_IMAGE_PATH}
+                      download="QRIS-APXELUZ-ALKHA-LIFI.png"
+                      className="min-h-[40px] px-3 py-2 rounded-xl liquid-glass-button-secondary text-xs font-bold text-[#0C212C] dark:text-[#ECF4F8] flex items-center justify-center gap-1.5"
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#1D6FA5] dark:text-[#38BDF8]" />
+                      <span>Simpan QRIS</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Compact Telegram Delivery Confirmation */}
                 <div className="p-3.5 rounded-2xl bg-[#E2EEF8] dark:bg-[#0E2B42] border border-[#1D6FA5]/20 dark:border-[#38BDF8]/25 text-[#165985] dark:text-[#BAE6FD] text-xs flex items-start gap-2.5 leading-relaxed">
                   <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#1D6FA5] dark:text-[#38BDF8]" />
                   <span>
-                    Setelah menekan tombol{' '}
-                    <strong className="text-[#0C212C] dark:text-white">
-                      Konfirmasi &amp; Bayar
-                    </strong>
-                    , tab baru akan terbuka menuju tautan pembayaran resmi yang sudah mencakup link download game.
+                    Sudah bayar <strong className="text-[#0C212C] dark:text-white">{formatRupiah(selectedPlan.price)}</strong>? Tekan{' '}
+                    <strong className="text-[#0C212C] dark:text-white">Kirim Bukti ke Telegram</strong>{' '}
+                    untuk langsung chat ke <strong className="font-mono text-[#0C212C] dark:text-white">t.me/{PREMIUM_TELEGRAM_USERNAME}</strong> dan kirim screenshot transaksi.
                   </span>
                 </div>
 
@@ -811,17 +949,17 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
                     <div className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#0D9488] dark:text-[#34D399]" />
                       <span>
-                        Tautan pembayaran telah dibuka. Jika tab baru belum muncul otomatis, gunakan tautan langsung di bawah ini.
+                        Telegram sedang dibuka. Jika belum terbuka otomatis, ketuk tombol langsung di bawah ini.
                       </span>
                     </div>
                     <a
-                      href={selectedPlan.paymentUrl}
+                      href={telegramProofUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-white dark:bg-[#0B2219] border border-[#0D9488]/30 dark:border-[#34D399]/35 text-[#0F766E] dark:text-[#6EE7B7] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#D6F2EE] dark:hover:bg-[#113527] transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Buka Link Pembayaran Langsung</span>
+                      <span>Buka Telegram t.me/{PREMIUM_TELEGRAM_USERNAME}</span>
                     </a>
                   </div>
                 )}
@@ -840,11 +978,11 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
 
                   <button
                     type="button"
-                    onClick={handleConfirmRedirect}
+                    onClick={handleOpenTelegramProof}
                     className="flex-1 min-h-[46px] px-5 py-2.5 rounded-2xl liquid-glass-button text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
-                    <span>Konfirmasi &amp; Bayar</span>
-                    <ExternalLink className="w-4 h-4" />
+                    <Send className="w-4 h-4" />
+                    <span>Kirim Bukti ke t.me/{PREMIUM_TELEGRAM_USERNAME}</span>
                   </button>
                 </div>
               </div>
@@ -884,14 +1022,14 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
         </div>
       </div>
 
-      {/* Navigable Full-Screen Image Lightbox */}
-      {lightboxOpen && activeMediaUrl && (
+      {/* Navigable Full-Screen Image Lightbox (Gallery & QRIS) */}
+      {(lightboxTarget === 'qris' || (lightboxTarget === 'gallery' && activeMediaUrl)) && (
         <div
           className="fixed inset-0 z-[60] bg-[#070D12]/92 backdrop-blur-md flex items-center justify-center p-4 backdrop-entrance"
-          onClick={() => setLightboxOpen(false)}
+          onClick={() => setLightboxTarget(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="Pratinjau gambar layar penuh"
+          aria-label={lightboxTarget === 'qris' ? 'Foto QRIS layar penuh' : 'Pratinjau gambar layar penuh'}
         >
           <div
             className="relative w-full max-w-4xl flex flex-col items-center gap-3"
@@ -899,14 +1037,17 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
           >
             <div className="w-full flex items-center justify-between text-white text-xs font-semibold px-1">
               <span className="truncate pr-4 font-mono">
-                {game.title}
-                {visibleGallery.length > 1
-                  ? ` · ${safeMediaIndex + 1} / ${visibleGallery.length}`
-                  : ''}
+                {lightboxTarget === 'qris'
+                  ? `QRIS · ${PREMIUM_QRIS_MERCHANT_NAME}${selectedPlan ? ` · ${formatRupiah(selectedPlan.price)}` : ''}`
+                  : `${game.title}${
+                      visibleGallery.length > 1
+                        ? ` · ${safeMediaIndex + 1} / ${visibleGallery.length}`
+                        : ''
+                    }`}
               </span>
               <button
                 type="button"
-                onClick={() => setLightboxOpen(false)}
+                onClick={() => setLightboxTarget(null)}
                 aria-label="Tutup pratinjau gambar"
                 className="min-w-[42px] min-h-[42px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center shadow-lg cursor-pointer tactile-press shrink-0"
               >
@@ -915,18 +1056,28 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
             </div>
 
             <div className="relative w-full flex items-center justify-center">
-              <img
-                src={activeMediaUrl}
-                alt={`Pratinjau ${game.title} ${safeMediaIndex + 1}`}
-                referrerPolicy="no-referrer"
-                onError={() => {
-                  handleMarkMediaFailed(activeMediaUrl);
-                  if (visibleGallery.length <= 1) setLightboxOpen(false);
-                }}
-                className="max-h-[78dvh] max-w-full rounded-2xl object-contain border border-white/20 shadow-2xl"
-              />
+              {lightboxTarget === 'qris' ? (
+                <div className="bg-white p-2 rounded-2xl shadow-2xl border border-white/40">
+                  <img
+                    src={PREMIUM_QRIS_IMAGE_PATH}
+                    alt={`QRIS ${PREMIUM_QRIS_MERCHANT_NAME}`}
+                    className="max-h-[78dvh] max-w-full rounded-xl object-contain"
+                  />
+                </div>
+              ) : (
+                <img
+                  src={activeMediaUrl}
+                  alt={`Pratinjau ${game.title} ${safeMediaIndex + 1}`}
+                  referrerPolicy="no-referrer"
+                  onError={() => {
+                    handleMarkMediaFailed(activeMediaUrl);
+                    if (visibleGallery.length <= 1) setLightboxTarget(null);
+                  }}
+                  className="max-h-[78dvh] max-w-full rounded-2xl object-contain border border-white/20 shadow-2xl"
+                />
+              )}
 
-              {visibleGallery.length > 1 && (
+              {lightboxTarget === 'gallery' && visibleGallery.length > 1 && (
                 <>
                   <button
                     type="button"
@@ -952,4 +1103,7 @@ export const PremiumDetailModal: React.FC<PremiumDetailModalProps> = ({
       )}
     </>
   );
+
+  if (typeof document === 'undefined') return modalContent;
+  return createPortal(modalContent, document.body);
 };

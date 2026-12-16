@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Layers, Sun, Moon } from 'lucide-react';
 import { useScrollLock } from '../utils/useScrollLock';
 import { useSwipeToClose } from '../utils/useSwipeToClose';
@@ -150,40 +151,42 @@ export const Footer: React.FC<FooterProps> = ({
       </div>
 
       {/* Dual-Theme Frosted Bottom Sheet / Info Dialog */}
-      {modalContent && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2.5 sm:p-4 bg-[#0C212C]/40 dark:bg-black/70 backdrop-blur-md overscroll-none backdrop-entrance"
-          onClick={() => setModalContent(null)}
-        >
+      {modalContent &&
+        createPortal(
           <div
-            className={`w-full max-w-md liquid-glass rounded-3xl p-6 sm:p-7 pt-2 sm:pt-3 text-left overscroll-y-contain sheet-entrance ${sheetMotionClass}`}
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2.5 sm:p-4 bg-[#0C212C]/40 dark:bg-black/70 backdrop-blur-md overscroll-none backdrop-entrance"
+            onClick={() => setModalContent(null)}
           >
             <div
-              {...dragHandlers}
-              className="w-full py-2.5 flex justify-center touch-none select-none cursor-grab active:cursor-grabbing mb-1"
-              title="Geser ke bawah untuk menutup"
+              className={`w-full max-w-md liquid-glass rounded-3xl p-6 sm:p-7 pt-2 sm:pt-3 text-left overscroll-y-contain sheet-entrance ${sheetMotionClass}`}
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className={handleBarClass} />
-            </div>
-            <h2 className="heading-font text-lg font-bold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle mb-3">
-              {modalContent.title}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#365261] dark:text-[#A9C0CD] leading-relaxed whitespace-pre-line">
-              {modalContent.body}
-            </p>
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setModalContent(null)}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-2xl liquid-glass-button text-white font-bold text-xs cursor-pointer"
+              <div
+                {...dragHandlers}
+                className="w-full py-2.5 flex justify-center touch-none select-none cursor-grab active:cursor-grabbing mb-1"
+                title="Geser ke bawah untuk menutup"
               >
-                Close
-              </button>
+                <div className={handleBarClass} />
+              </div>
+              <h2 className="heading-font text-lg font-bold text-[#0C212C] dark:text-[#ECF4F8] text-3d-subtle mb-3">
+                {modalContent.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#365261] dark:text-[#A9C0CD] leading-relaxed whitespace-pre-line">
+                {modalContent.body}
+              </p>
+              <div className="mt-6 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setModalContent(null)}
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-2xl liquid-glass-button text-white font-bold text-xs cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </footer>
   );
 };
